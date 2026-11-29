@@ -392,12 +392,12 @@ footer .ministry-site a:hover,footer .ministry-site a:focus-visible{box-shadow:v
 
 /* even section spacing */
 section{padding:44px 0}
-#featured{padding:48px 0 44px}
+#featured{padding:44px 0}
 #platforms{padding:44px 0}
 .sec-head{margin-bottom:28px}
 .stats{padding:44px 0}
 .hero{padding-bottom:44px}
-@media(max-width:900px){section,#platforms{padding:36px 0}#featured{padding:40px 0 36px}.sec-head{margin-bottom:24px}.stats{padding:36px 0}}
+@media(max-width:900px){section,#platforms{padding:36px 0}#featured{padding:36px 0}.sec-head{margin-bottom:24px}.stats{padding:36px 0}}
 
 /* footer: single official-site pill, raised slightly */
 footer .ministry-site a{direction:rtl;margin-top:-4px}
@@ -847,3 +847,76 @@ header.top::before{box-shadow:0 8px 16px -8px rgba(8,8,28,.38),0 2px 4px rgba(8,
 /* modal windows: same dotted/ringed navy ground as the site background */
 .m-box{background:repeating-radial-gradient(circle at 100% 100%,rgba(255,255,255,.05) 0 1px,transparent 1px 26px),url('images/grain.png') repeat,var(--bg);background-color:var(--bg)}
 .vmodal .m-box .m-body,.m-box .m-body,.doc-head{background:transparent}
+
+/* video window: close button hidden, revealed only while hovering the video */
+.vmodal .m-close{opacity:0;pointer-events:none;transition:opacity .25s,background .25s,color .25s}
+.vmodal.hv .m-close,.vmodal .m-box:has(.fbv:hover) .m-close,.vmodal .m-box:has(.m-close:hover) .m-close,.vmodal .m-close:focus-visible{opacity:1;pointer-events:auto}
+@media(hover:none){.vmodal .m-close{opacity:1;pointer-events:auto}}
+
+/* close button: flat, transparent, single colour (no raised edges) on every window */
+.m-close,.vmodal .m-close{background:rgba(14,14,36,.38);color:#fff;border:0;box-shadow:none;text-shadow:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.m-close:hover,.vmodal .m-close:hover{background:rgba(14,14,36,.62);color:var(--gold2,#f0cf8a);box-shadow:none;transform:none}
+.m-close:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:-4px}
+.m-close:focus-visible{outline:0;background:rgba(14,14,36,.62);color:var(--gold2,#f0cf8a)}
+
+/* news modal on small / short windows: image stays centered, complete and proportionate; text stays reachable */
+@media(max-width:899px){
+  #mBox:has(.m-media img) .m-media img{max-height:42vh;width:auto;max-width:100%;margin-inline:auto;object-fit:contain}
+  #mBox:has(.m-media img) .m-media{display:flex;justify-content:center}
+}
+@media(min-width:900px) and (max-width:1100px){
+  #mBox:has(.m-media img){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #mBox:has(.m-media img) .m-media{padding:16px}
+}
+@media(min-width:900px) and (max-height:620px){
+  #mBox:has(.m-media img) .m-media img{max-height:calc(100vh - 100px);width:auto;max-width:100%;margin-inline:auto}
+}
+
+/* narrow windows / phones: hero text fully centered, no empty space on one side */
+@media(max-width:900px){
+  .hero-grid>div:first-child{text-align:center}
+  .hero p.lead{text-align:center;max-width:none;margin-inline:auto;text-wrap:balance}
+  .hero p.lead .fitted-line{justify-content:center;text-align:center}
+  .hero .btns{justify-content:center}
+}
+@media(max-width:900px){.hero p.lead{text-align:center!important;text-wrap:balance}}
+
+/* modal images: two opposite inverted (concave) round corners, soft shadow follows the shape */
+.m-media:has(img){filter:drop-shadow(0 0 9px rgba(8,8,28,.45))}
+.m-media img{box-shadow:none;border-radius:0;
+  -webkit-mask:radial-gradient(circle 20px at 100% 0,#0000 96%,#000) ,radial-gradient(circle 20px at 0 100%,#0000 96%,#000);
+  -webkit-mask-composite:source-in;
+  mask:radial-gradient(circle 20px at 100% 0,#0000 96%,#000),radial-gradient(circle 20px at 0 100%,#0000 96%,#000);
+  mask-composite:intersect}
+@media(max-width:560px){.m-media img{-webkit-mask:radial-gradient(circle 14px at 100% 0,#0000 96%,#000),radial-gradient(circle 14px at 0 100%,#0000 96%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(circle 14px at 100% 0,#0000 96%,#000),radial-gradient(circle 14px at 0 100%,#0000 96%,#000);mask-composite:intersect}}
+
+/* modal images: two opposite outward-rounded corners (top-left and bottom-right) */
+.m-media img,.m-media img:not(#x){-webkit-mask:none;mask:none;border-radius:20px 0 20px 0}
+@media(max-width:560px){.m-media img,.m-media img:not(#x){-webkit-mask:none;mask:none;border-radius:14px 0 14px 0}}
+
+/* inner frame on modal images, like the cards (outline drawn inside the image edge) */
+.m-media img{outline:1px solid rgba(255,255,255,.6);outline-offset:-9px}
+@media(max-width:560px){.m-media img{outline-offset:-7px}}
+
+/* news modal: one shared gutter — close button, image edge and text edge line up */
+@media(min-width:900px){
+  #mBox:has(.m-media img) .m-close{top:20px;inset-inline-start:20px}
+  #mBox:has(.m-media img) .m-media{padding:20px}
+  #mBox:has(.m-media img) .m-body{padding-left:20px}
+}
+@media(max-width:899px){
+  #mBox:has(.m-media img) .m-close{top:12px;inset-inline-start:12px}
+  #mBox:has(.m-media img) .m-media{padding:12px 12px 0}
+  #mBox:has(.m-media img) .m-body{padding-inline:12px}
+  #mBox:has(.m-media img) .m-media img{width:100%;max-height:none;height:auto;object-fit:cover}
+}
+
+/* brand lockup: second line scaled to the first line's width (ratio measured in text-layout.js) */
+.vbrand small{font-size:calc(max(14px,4.9cqw)*var(--bk,.84))!important;margin-top:2px}
+.vbrand b,.vbrand small{white-space:nowrap}
+
+/* phone: last line of the hero paragraph starts at the right edge, like desktop */
+@media(max-width:900px){.hero p.lead .fitted-line{text-align:start!important;text-align-last:start!important}}
+
+/* news modal images: no inner frame */
+.m-media img{outline:0!important;outline-offset:0!important}

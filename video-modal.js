@@ -27,7 +27,7 @@
   }
 
   /* تشغيل تلقائي بالصوت عبر مشغّل فيسبوك (SDK)، مع بديل iframe إن تعذّر تحميله */
-  var tok=0,sdkP=null;
+  var tok=0,sdkP=null,curP=null,curD=null;
   function loadSDK(){
     if(sdkP)return sdkP;
     sdkP=new Promise(function(res,rej){
@@ -43,10 +43,12 @@
     return sdkP;
   }
   function iframeFallback(hold,d){
+    curP=null;curD=d;
     hold.innerHTML='<iframe src="'+src(d.url)+'" title="'+esc(d.title)+'" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen scrolling="no" frameborder="0"></iframe>';
   }
   function startPlayer(d){
     var my=++tok,hold=inner.querySelector(".fbhold");if(!hold)return;
+    curP=null;curD=d;
     var failed=false;
     loadSDK().then(function(FB){
       if(my!==tok||!hold.isConnected)return;
@@ -54,6 +56,7 @@
       var h=FB.Event.subscribe("xfbml.ready",function(m){
         if(my!==tok||m.type!=="video")return;
         var p=m.instance;if(!p)return;
+        curP=p;
         try{p.unmute();p.setVolume&&p.setVolume(1)}catch(e){}
         try{p.play()}catch(e){}
       });
@@ -69,11 +72,11 @@
       '<div class="m-body"><h3>'+esc(d.title)+'</h3>'+(d.dateText?'<div class="meta"><span class="calendar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18M8 15h3"/></svg></span> '+esc(d.dateText)+'</div>':'')+
       '<a class="vlink" href="'+esc(d.url)+'" target="_blank" rel="noopener">فتح على فيسبوك ↗</a></div>';
     box.classList.add("open");document.body.style.overflow="hidden";startPlayer(d);var kz=function(){if(window.kashida)window.kashida(inner)};kz();requestAnimationFrame(kz);setTimeout(kz,350);
-    var c=inner.querySelector(".m-close");c&&c.focus();
+    box.setAttribute("tabindex","-1");box.focus({preventScroll:true});
   }
   function close(){
     if(!box.classList.contains("open"))return;
-    tok++;box.classList.remove("open");inner.innerHTML=""; /* حذف الإطار يوقف الفيديو فوراً */
+    tok++;box.classList.remove("open");box.classList.remove("hv");inner.innerHTML=""; /* حذف الإطار يوقف الفيديو فوراً */
     document.body.style.overflow="";
     if(lastFocus&&lastFocus.focus)lastFocus.focus();
   }
@@ -89,6 +92,11 @@
     if(c&&!e.target.closest("a")){e.preventDefault();open(c);return}
     if(e.target.closest&&e.target.closest(".vmodal .m-close")||e.target===box)close();
   });
+  /* زر الإغلاق يظهر فقط أثناء التمرير على الفيديو (mouseenter يصل من الإطار الخارجي أيضاً) */
+  var hvT=null;
+  function hv(on){clearTimeout(hvT);if(on)box.classList.add("hv");else hvT=setTimeout(function(){box.classList.remove("hv")},350)}
+  box.addEventListener("mouseover",function(e){hv(!!(e.target.closest&&(e.target.closest(".fbv")||e.target.closest(".m-close"))))});
+  box.addEventListener("mouseleave",function(){hv(false)});
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape"){var sh=inner.querySelector(".vsh.open");if(sh){sh.classList.remove("open");return}close();}
     if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("vcard")&&e.target.dataset.url)open(e.target);

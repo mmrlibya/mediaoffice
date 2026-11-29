@@ -49,3 +49,6 @@
 @media(max-width:560px){.doc-head h3{font-size:.86rem;line-height:22px}}
 .doc-head{padding-top:12px}
 @media(max-width:560px){.doc-head{padding-top:12px}}
+
+/* area under the decision pages: same dotted/ringed ground as the site background */
+.doc-pages,.doc-view.doc-pages{background:url('images/grain.png') repeat,var(--bg);background-color:var(--bg)}

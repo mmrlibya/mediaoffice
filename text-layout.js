@@ -53,7 +53,8 @@
     if (!text) return;
     context.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
     context.direction = 'rtl';
-    const natural = el.matches('.m-body p');
+    const heroNarrow = el.matches('.hero p.lead') && window.innerWidth <= 900;
+    const natural = el.matches('.m-body p') || heroNarrow;
     const lines = balancedLines(text.split(' '), width, natural);
     el.replaceChildren();
     if (lines.length === 1) {
@@ -107,4 +108,42 @@
     observer.disconnect();
   });
   observer.observe(footer);
+})();
+
+/* brand lockup: the two lines (office / ministry) always share one width */
+(function () {
+  const FF = "'Ara Hamah AlFidaa','Readex Pro',sans-serif";
+  let K = 0, lastKey = '';
+  function ratio(a, b) {
+    const key = a + '|' + b;
+    if (key === lastKey && K) return K;
+    const c = document.createElement('canvas').getContext('2d');
+    c.font = '400 100px ' + FF;
+    const wa = c.measureText(a).width, wb = c.measureText(b).width;
+    lastKey = key;
+    return (K = wb ? wa / wb : 0);
+  }
+  function fit() {
+    const b = document.querySelector('#top .brand b'), s = document.querySelector('#top .brand small');
+    if (!b || !s || !s.textContent.trim()) return;
+    const k = ratio(b.textContent.trim(), s.textContent.trim());
+    if (!k) return;
+    document.documentElement.style.setProperty('--bk', k.toFixed(4));
+    s.style.whiteSpace = 'nowrap';
+    s.style.fontSize = (parseFloat(getComputedStyle(b).fontSize) * k).toFixed(2) + 'px';
+  }
+  function ratioForCards() {
+    const v = document.querySelector('.vbrand b');
+    if (v) ratio(v.textContent.trim(), v.nextElementSibling.textContent.trim()), document.documentElement.style.setProperty('--bk', K.toFixed(4));
+  }
+  function run() { fit(); ratioForCards(); }
+  const go = () => (document.fonts && document.fonts.load ? document.fonts.load("100px 'Ara Hamah AlFidaa'").catch(() => {}).then(run) : run());
+  window.addEventListener('load', go);
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  const m = document.querySelector('#brandMin');
+  if (m) new MutationObserver(run).observe(m, { childList: true, characterData: true, subtree: true });
+  /* video cards are rendered later */
+  new MutationObserver(() => { if (!document.documentElement.style.getPropertyValue('--bk')) ratioForCards(); }).observe(document.body, { childList: true, subtree: true });
+  go();
 })();
