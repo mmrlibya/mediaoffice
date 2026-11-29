@@ -153,21 +153,21 @@ window.VIDEOS = [
     title: "ملخص افتتاح ورشة بناء القدرات لدعم صمود قطاع الصيد البحري صغير النطاق بمدينة درنة",
     date: "2026-07-23",
     url: "https://www.facebook.com/reel/2234877163928626",
-    image: "",
+    image: "images/videos/v1.jpg",
     vertical: false
   },
   {
     title: "حين كانَّ المتوسط ليبياً | ازدهار السواحل الليبية في العصر الروماني",
     date: "2026-02-15",
     url: "https://www.facebook.com/reel/1481278510240555",
-    image: "",
+    image: "images/videos/v2.jpg",
     vertical: false
   },
   {
     title: "مشاهد حية من الحركة اليومية بسوق باب البحر للأسماك بمدينة طرابلس",
     date: "2026-01-07",
     url: "https://www.facebook.com/reel/1252320693375801",
-    image: "",
+    image: "images/videos/v3.jpg",
     vertical: false
   },
   /* مثال (احذف علامتي التعليق لتفعيله):
@@ -192,4 +192,6 @@ window.DOCS = [
     type:"قرار", issuer:"وزير الثروة البحرية", number:"186 لسنة 2023م", date:"2023-06-01", file:"docs/decision-186-2023.pdf", pages:1, pagesDir:"docs/pages/decision-186-2023/", thumb:"docs/previews/decision-186-2023.jpg" },
   { title:"قرار مجلس وزراء حكومة الوحدة الوطنية رقم (588) لسنة 2021م باعتماد الهيكل التنظيمي واختصاصات وزارة الثروة البحرية وتنظيم جهازها الإداري",
     type:"قرار", issuer:"مجلس وزراء حكومة الوحدة الوطنية", number:"588 لسنة 2021م", date:"2021-11-21", file:"docs/decision-588-2021.pdf", pages:13, pagesDir:"docs/pages/decision-588-2021/", thumb:"docs/previews/decision-588-2021.jpg" },
+  { title:"قرار وزير الثروة البحرية رقم (172) لسنة 2021م بشأن صيد وتداول أسماك أبو سيف",
+    type:"قرار", issuer:"وزير الثروة البحرية", number:"172 لسنة 2021م", date:"2021-11-07", file:"docs/decision-172-2021.pdf", pages:1, pagesDir:"docs/pages/decision-172-2021/", thumb:"docs/previews/decision-172-2021.jpg" },
 ];

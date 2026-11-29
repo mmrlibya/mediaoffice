@@ -37,3 +37,15 @@
 .doc-page img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .doc-page figcaption{text-align:center;color:#b8bde0;font-size:.8rem;margin-top:6px}
 @media(max-width:560px){.doc-head{padding:10px 14px;padding-inline-start:60px;gap:8px}.doc-head h3{font-size:.92rem;line-height:1.6}.doc-head-actions{flex-wrap:nowrap;width:100%}.doc-head-actions .btn{flex:1;text-align:center;padding:5px 8px;font-size:.78rem;white-space:nowrap}.doc-pages{padding:8px;gap:10px}}
+
+/* title block starts at the close button's margin (13px) and stays beside it, never below */
+.doc-head{padding:13px 20px 14px;padding-inline-start:70px;align-items:center}
+.doc-head h3{min-height:44px;display:grid;align-content:center;margin:0;min-width:0;max-width:100%;overflow:hidden}
+@media(max-width:560px){.doc-head{padding:13px 14px 12px;padding-inline-start:68px}}
+
+/* title text block = button height (44px): two lines fill it exactly, one line is centered on it */
+.doc-head h3{font-size:.98rem;line-height:22px;min-height:44px}
+.doc-head h3 .fitted-line{line-height:22px;height:22px}
+@media(max-width:560px){.doc-head h3{font-size:.86rem;line-height:22px}}
+.doc-head{padding-top:12px}
+@media(max-width:560px){.doc-head{padding-top:12px}}

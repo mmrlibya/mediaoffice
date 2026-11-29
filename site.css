@@ -657,3 +657,193 @@ nav a:hover>span::after,nav a[aria-current="page"]>span::after{transform:scaleX(
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 footer .ministry-site{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 26px}
 footer .ministry-site{column-gap:4px}
+
+/* بطاقات الفيديو: صورة ثابتة محلية بدل تحميل مشغّل فيسبوك داخل البطاقة */
+.vmedia .vimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.vcard:hover .vmedia .vimg{transform:scale(1.05)}
+.vmedia .vlogo{position:absolute;top:50%;left:50%;width:34%;max-width:150px;transform:translate(-50%,-50%);opacity:.22;display:block}
+.vmedia .vplay{z-index:2}
+.vcard:hover .vmedia .vplay{transform:translate(-50%,-50%) scale(1.1)}
+
+/* زر التشغيل: المثلث متمركز بصرياً داخل الدائرة تماماً */
+.vplay{display:flex;align-items:center;justify-content:center;padding:0;line-height:0;box-shadow:0 8px 22px rgba(10,10,32,.45),0 0 0 6px rgba(230,189,105,.22),inset 0 1px 0 rgba(255,255,255,.35)}
+.vplay svg{margin:0!important;display:block;width:30px;height:30px;flex:none}
+
+/* نافذة المشاركة */
+.vmodal .vm-box{position:relative}
+.vshare-btn{position:absolute;top:14px;left:14px;z-index:6;width:44px;height:44px;display:grid;place-items:center;color:#f0cf8a;background:rgba(33,33,70,.72);border:1px solid rgba(240,207,138,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;padding:0;transition:background .25s,color .25s}
+.vshare-btn:hover,.vshare-btn:focus-visible{background:#c9993f;color:#2f2f55;outline:none}
+.vshare-btn svg{width:22px;height:22px}
+.vsh{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(18,18,42,.66);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.vsh.open{display:flex}
+.vsh-card{position:relative;width:min(460px,100%);max-height:100%;overflow:auto;padding:26px 24px 24px;text-align:center;color:#f3f1fb;background:linear-gradient(160deg,#3a3a6c,#2a2a52 70%);border:1px solid rgba(240,207,138,.4);box-shadow:0 24px 60px rgba(8,8,28,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.vsh-card:before{content:"";position:absolute;top:-1px;right:24px;width:64px;height:4px;background:linear-gradient(90deg,#f0cf8a,#c9993f)}
+.vsh-card h4{margin:0 0 4px;font-family:'Ara Hamah AlFidaa','Readex Pro',sans-serif;font-weight:400;font-size:26px;color:#fff}
+.vsh-card p{margin:0 0 18px;font-size:13px;color:#c6c4e0}
+.vsh-x{position:absolute;top:10px;left:10px;width:34px;height:34px;border:0;background:transparent;color:#d8d6ee;font-size:24px;line-height:1;cursor:pointer}
+.vsh-x:hover{color:#f0cf8a}
+.vsh-link{display:flex;gap:8px;direction:ltr;margin-bottom:20px}
+.vsh-link input{flex:1;min-width:0;height:44px;padding:0 12px;font:13px/1 'Readex Pro',sans-serif;color:#e8e6f6;background:#29294f;border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 0 7px rgba(14,14,38,.25);text-overflow:ellipsis}
+.vsh-link button{flex:none;height:44px;padding:0 18px;font:500 14px 'Readex Pro',sans-serif;color:#2f2f55;background:linear-gradient(#f0cf8a,#c9993f);border:0;cursor:pointer;direction:rtl}
+.vsh-link button.done{background:#7fd6a4}
+.vsh-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.vsh-grid a{display:flex;flex-direction:column;align-items:center;gap:8px;color:#d8d6ee;font-size:12.5px;text-decoration:none}
+.vsh-grid a i{width:50px;height:50px;display:grid;place-items:center;color:#f3f1fb;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 0 8px rgba(14,14,38,.25);transition:background .25s,color .25s,border-color .25s}
+.vsh-grid a i svg{width:22px;height:22px}
+.vsh-grid a:hover i,.vsh-grid a:focus-visible i{background:#c9993f;color:#2f2f55;border-color:#f0cf8a}
+.vsh-grid a:focus-visible{outline:none}
+@media(max-width:480px){.vsh-card{padding:22px 14px 18px}.vsh-grid{gap:4px}.vsh-grid a{font-size:11.5px}.vsh-grid a i{width:44px;height:44px}.vshare-btn{top:10px;left:10px;width:40px;height:40px}}
+
+/* شعار المكتب على صورة المعاينة (مطابق لشعار الموقع) */
+.vmedia{container-type:inline-size}
+.vmedia:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(20,20,46,.62),rgba(20,20,46,0) 42%)}
+.vbrand{position:absolute;z-index:2;top:3.4cqw;left:3.4cqw;display:flex;align-items:center;gap:2.4cqw;padding:1.5cqw 2.4cqw 1.5cqw 2cqw;pointer-events:none;background:rgba(33,33,70,.62);border:1px solid rgba(240,207,138,.4);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.vbrand img{width:max(28px,9cqw);height:max(28px,9cqw);border-radius:50%;flex:none;display:block;box-shadow:0 0 0 1.5px rgba(192,143,64,.7)}
+.vbrand span{display:block;text-align:center}
+.vbrand b{display:block;font-family:'Ara Hamah AlFidaa','Readex Pro',sans-serif;font-weight:400;font-size:max(13px,4.2cqw);line-height:1.2;color:#fff;white-space:nowrap}
+.vbrand small{display:block;font-size:max(8px,2.3cqw);line-height:1.35;color:#dcdaf0;white-space:nowrap;margin-top:1px}
+.vmedia .vimg[src$="logo.png"]{display:none}
+
+/* بطاقات الفيديو: بدون أي حركة عند التمرير، تأثير الإطار واللمعان فقط */
+.vcard,.vcard:hover{transform:none!important}
+.vcard:hover .vlink,.vcard:hover .vbody h3{transform:none!important}
+.vcard:hover .vmedia .vimg{transform:none!important}
+.vcard:hover .vmedia .vplay{transform:translate(-50%,-50%)!important;box-shadow:0 8px 22px rgba(10,10,32,.5),0 0 0 8px rgba(240,207,138,.35),0 0 28px rgba(240,207,138,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.vcard:hover .vmedia .vplay{filter:brightness(1.08)}
+.vcard{transition:border-color .3s,box-shadow .3s}
+.vcard:hover{border-color:var(--gold);box-shadow:0 0 0 1px rgba(240,207,138,.55),0 18px 44px rgba(8,8,28,.45)}
+
+/* الشعار على صورة المعاينة: دائرة الشعار + النص بجانبها كما في شريط الموقع، بلا إطار */
+.vbrand{left:auto;right:3.6cqw;top:3.4cqw;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;gap:2.4cqw;filter:drop-shadow(0 1px 6px rgba(10,10,32,.7))}
+.vbrand img{width:max(34px,10.5cqw);height:max(34px,10.5cqw);background:#2f2f55;box-shadow:0 0 0 2px rgba(192,143,64,.75),0 0 14px rgba(240,200,110,.25)}
+.vbrand b{font-family:'Ara Hamah AlFidaa','Readex Pro',sans-serif;font-size:max(14px,4.9cqw);line-height:1.2}
+.vbrand small{font-family:'Ara Hamah AlFidaa','Readex Pro',sans-serif;font-size:max(9px,2.8cqw);color:#e6e4f6;margin-top:2px}
+.vcard:hover{box-shadow:0 6px 18px rgba(8,8,28,.22)}
+.vcard:hover .vmedia .vplay{box-shadow:0 8px 20px rgba(10,10,32,.4),0 0 0 6px rgba(240,207,138,.26),0 0 16px rgba(240,207,138,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* زر المشاركة: شفاف بلا خلفية */
+.vshare-btn{background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.85)) drop-shadow(0 0 6px rgba(0,0,0,.45))}
+.vshare-btn:hover,.vshare-btn:focus-visible{background:none!important;color:#f0cf8a}
+
+/* مشغّل الفيديو داخل النافذة + شريط علوي يحمل زر المشاركة ويغطي أزرار فيسبوك العلوية */
+.fbv .fbhold{position:absolute;inset:0}
+.fbv .fbhold .fb-video,.fbv .fbhold .fb-video span,.fbv .fbhold iframe{position:absolute!important;inset:0;width:100%!important;height:100%!important;display:block;border:0}
+.vtop{position:absolute;top:0;left:0;right:0;height:58px;z-index:5;background:linear-gradient(180deg,rgba(16,16,40,.97) 0,rgba(16,16,40,.9) 55%,rgba(16,16,40,0) 100%)}
+.vtop .vshare-btn{top:7px;left:12px}
+
+/* إلغاء الشريط الداكن، وضمان بقاء زر الإغلاق فوق كل شيء */
+.vtop{display:none!important}
+.vmodal .m-close{z-index:30}
+.vmodal .vshare-btn{top:10px;left:12px}
+
+/* حركة صورة بطاقة الفيديو مطابقة لحركة صورة بطاقة الخبر (تكبير 1.1 خلال .6 ثانية) */
+.vmedia .vimg{transition:transform .6s!important}
+.vcard:hover .vmedia .vimg{transform:scale(1.1)!important}
+.vmodal .vshare-btn,.vmodal .vsh{display:none!important}
+
+/* خط الاستقلال (ألوان العلم) أسفل صورة بطاقة الفيديو */
+.vmedia:before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;pointer-events:none;direction:ltr;background:linear-gradient(90deg,var(--green,#028849) 0 27%,var(--black,#0a0a16) 27% 74%,var(--red,#b22a36) 74% 100%)}
+
+/* البطاقات الزجاجية: خلفية شفافة تُظهر خلفية الموقع بلا تغبيش */
+.dbl:not(.card){background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012) 45%,rgba(213,176,111,.02));-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ظل بطاقة الخبر عند التمرير مطابق لظل بطاقة الفيديو */
+.card:hover{box-shadow:0 6px 18px rgba(8,8,28,.22)}
+
+/* ظل خفيف يغطي أعلى صورة بطاقة الخبر مثل بطاقة الفيديو */
+.card .thumb:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(20,20,46,.62),rgba(20,20,46,0) 42%)}
+.card .thumb .tag{z-index:2}
+
+/* صورة الخبر داخل النافذة: تظهر كاملة بلا اقتطاع من الأعلى أو الأسفل */
+.m-media:has(img){height:auto;background:#1b1b3a;display:flex;justify-content:center}
+.m-media img{width:auto;max-width:100%;height:auto;max-height:min(68vh,640px);object-fit:contain;display:block}
+
+/* عناوين الأخبار البارزة: ارتفاع موحّد وسطور محدودة لا تتجاوز إطار البطاقة */
+.slide h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;min-height:calc(3 * 1.55em);max-width:100%;overflow-wrap:anywhere}
+@media(max-width:600px){
+  .slide h3{font-size:1.2rem;-webkit-line-clamp:4;line-clamp:4;min-height:calc(4 * 1.55em)}
+}
+
+/* منع اقتطاع أطراف الحروف في عناوين السلايدر */
+.slide h3{padding:.14em .08em .2em;margin-top:2px;min-height:calc(3 * 1.55em + .34em)}
+@media(max-width:600px){
+  .slide h3{font-size:1.08rem;-webkit-line-clamp:5;line-clamp:5;min-height:calc(4 * 1.55em + .34em)}
+}
+
+/* لا نقصّ أطراف الحروف أفقياً أبداً: القصّ بالأسطر فقط */
+.slide h3{overflow:clip;overflow-clip-margin:.4em}
+
+/* لا نحرّك العرض/الارتفاع أثناء تغيير حجم النافذة، فقط الظهور والانزلاق، حتى يقيس السكربت العرض النهائي */
+.slide .txt>*{transition-property:opacity,transform}
+
+/* independence flag stripe on news card thumbnails (thin) */
+.card .thumb:before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;pointer-events:none;direction:ltr;background:linear-gradient(90deg,var(--green,#028849) 0 27%,var(--black,#0a0a16) 27% 74%,var(--red,#b22a36) 74% 100%)}
+
+/* news modal image: full width, never narrowed from the sides */
+.m-media:has(img){display:block;background:none}
+.m-media:has(img) .media,.m-media:has(img) img{width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;display:block}
+
+/* smaller play button on video cards */
+.vmedia .vplay{width:46px;height:46px}
+.vmedia .vplay svg{width:21px;height:21px}
+.vmedia .vplay,.vcard:hover .vmedia .vplay{box-shadow:0 6px 16px rgba(10,10,32,.42),0 0 0 4px rgba(230,189,105,.22),inset 0 1px 0 rgba(255,255,255,.35)}
+.vcard:hover .vmedia .vplay{box-shadow:0 6px 16px rgba(10,10,32,.42),0 0 0 5px rgba(240,207,138,.3),0 0 18px rgba(240,207,138,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* slider progress bar: sits on the inner frame line, evenly inset like the other cards */
+.slider .progress{bottom:6px;inset-inline:calc(var(--radius) + 1px);height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.slider .progress i{border-radius:3px}
+
+/* slider progress: thin line in the gap between the outer border and the inner frame */
+.slider .progress{bottom:2px;height:2px;inset-inline:calc(var(--radius) + 2px);border-radius:2px;background:rgba(255,255,255,.10)}
+.slider .progress i{border-radius:2px}
+
+/* hero title centered over the text column */
+.hero h1{text-align:center;max-width:none;margin-inline:auto}
+
+/* translucent header bar: light bottom shadow */
+header.top::before{box-shadow:0 8px 16px -8px rgba(8,8,28,.38),0 2px 4px rgba(8,8,28,.12)}
+
+/* search field: wide enough that the placeholder is never clipped */
+.search{min-width:min(100%,340px);flex:1 1 340px;max-width:100%}
+.search input{padding-left:20px;text-overflow:ellipsis}
+.search input::placeholder{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+
+/* decisions search: compact, same height as the filter buttons beside it */
+.toolbar .search{flex:0 0 auto;width:270px;min-width:0;max-width:100%}
+.toolbar .search input{height:33px;padding-block:0;padding-left:14px;padding-right:38px;font-size:.88rem}
+.toolbar .search svg{right:12px;width:15px;height:15px}
+@media(max-width:560px){.toolbar .search{width:100%}}
+
+/* news modal (desktop): full image beside the text so details show without scrolling */
+@media(min-width:900px){
+  #mBox:has(.m-media img){width:min(1120px,100%);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:stretch;overflow:hidden}
+  #mBox:has(.m-media img) .m-media{align-self:start;max-height:92vh;overflow:auto;background:#1b1b3a}
+  #mBox:has(.m-media img) .m-body{max-height:92vh;overflow:auto;align-self:stretch}
+}
+
+/* square modal windows + close button matching the site's square gold buttons */
+.m-box,.modal .m-box,.vmodal .m-box{border-radius:0}
+.m-media,.m-media img,.fbv{border-radius:0}
+.m-close{width:44px;height:44px;top:0;font-size:1.5rem;border-radius:0;box-shadow:0 3px 10px rgba(8,8,28,.35),inset 0 0 0 1px rgba(255,255,255,.28);transition:background .25s,color .25s}
+.m-close:hover{background:#fff;color:#26254b;transform:none;box-shadow:0 3px 10px rgba(8,8,28,.35),inset 0 0 0 1px rgba(192,143,64,.7)}
+.vmodal .m-box,.vmodal .fbv,.vmodal .fbhold,.vmodal .fbv iframe,.vmodal .m-body{border-radius:0!important}
+.m-close:focus{outline:0}
+.m-close:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.m-close,.vmodal .m-close{box-shadow:var(--btn-sh)}
+.m-close:hover,.vmodal .m-close:hover{box-shadow:var(--btn-sh-h)}
+.m-close,.vmodal .m-close{top:12px;inset-inline-start:12px;inset-inline-end:auto}
+
+/* news modal image: centered with even breathing room, not glued to the frame corners */
+.m-media:has(img){padding:16px;box-sizing:border-box}
+@media(min-width:900px){
+  #mBox:has(.m-media img) .m-media{align-self:center;padding:22px}
+}
+#mBox:has(.m-media img) .m-media{background:transparent}
+@media(min-width:900px){#mBox:has(.m-media img) .m-media{background:transparent}}
+
+/* soft all-around shadow on images inside modal windows */
+.m-media img{box-shadow:0 0 16px rgba(8,8,28,.42),0 0 0 1px rgba(255,255,255,.07)}
+
+/* modal windows: same dotted/ringed navy ground as the site background */
+.m-box{background:repeating-radial-gradient(circle at 100% 100%,rgba(255,255,255,.05) 0 1px,transparent 1px 26px),url('images/grain.png') repeat,var(--bg);background-color:var(--bg)}
+.vmodal .m-box .m-body,.m-box .m-body,.doc-head{background:transparent}

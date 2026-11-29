@@ -16,7 +16,7 @@
 <meta property="og:title" content="الفيديوهات | مكتب الإعلام والتواصل">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2f2f55">
-<link rel="stylesheet" href="site.css?v=20261175">
+<link rel="stylesheet" href="site.css?v=202611290847">
 <style>
 @font-face{
   font-family:'Ara Hamah AlFidaa';
@@ -80,7 +80,7 @@
   </div>
 </footer>
 <button class="to-top" id="toTop" aria-label="أعلى الصفحة">↑</button>
-<script src="site-data.js?v=20261168"></script>
+<script src="site-data.js?v=202611290855"></script>
 <script>
 document.querySelector("#brandMin").textContent=SITE.ministrySub;
 const nav=document.querySelector("#nav");
@@ -97,14 +97,14 @@ nav.onclick=event=>{
 const header=document.querySelector("#top");
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 function fmt(d){try{return new Intl.DateTimeFormat('ar-LY-u-nu-latn',{year:'numeric',month:'long',day:'numeric'}).format(new Date(d+"T00:00:00"))}catch(e){return d}}
-const PLAY='<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8.2 4.6v14.8L20 12z" transform="translate(-1 0)"/></svg>';
 const fbSrc=(u,auto)=>"https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(u)+"&show_text=false&width=560"+(auto?"&autoplay=true":"");
 (function(){
   const grid=document.querySelector("#vgrid");
   const vids=(window.VIDEOS||[]).filter(v=>v&&v.url).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   if(!vids.length){grid.innerHTML='<div class="vempty dbl"><div class="vplay" style="position:static;transform:none;margin:0 auto 14px">'+PLAY+'</div><h3>الفيديوهات قريباً</h3><p>سيتم نشر إنتاجات مكتب الإعلام والتواصل المرئية هنا.</p></div>';return;}
   grid.innerHTML=vids.map(v=>`<article class="vcard dbl" tabindex="0" role="button" aria-label="تشغيل: ${esc(v.title||'فيديو')}" data-url="${esc(v.url)}" data-title="${esc(v.title||'فيديو')}" data-date-text="${v.date?fmt(v.date):''}" data-vertical="${v.vertical?1:0}">
-    <div class="vmedia${v.vertical?' vert':''}"><span class="vcover"></span><iframe src="${fbSrc(v.url,false)}" title="${esc(v.title||"فيديو")}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen scrolling="no" frameborder="0"></iframe></div>
+    <div class="vmedia${v.vertical?' vert':''}">${v.image?`<img class="vimg" src="${esc(v.image)}" alt="" loading="lazy" decoding="async">`:`<img class="vimg" src="images/logo.png" alt="" loading="lazy">`}<span class="vbrand" aria-hidden="true"><img src="images/logo.png" alt=""><span><b>مكتب الإعلام والتواصل</b><small>وزارة الثروة البحرية بحكومة الوحدة الوطنية</small></span></span><span class="vplay">${PLAY}</span><span class="vcover"></span></div>
     <div class="vbody"><h3>${esc(v.title||"فيديو")}</h3><div class="meta">${v.date?'<span class="calendar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18M8 15h3"/></svg></span> '+fmt(v.date):""}</div>
     <a class="vlink" href="${esc(v.url)}" target="_blank" rel="noopener">فتح على فيسبوك ↗</a></div></article>`).join("");
   if(window.kashida)window.kashida(grid);
@@ -120,7 +120,7 @@ updateScrollState();
 addEventListener("scroll",updateScrollState,{passive:true});
 toTop.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
 </script>
-<script src="text-layout.js?v=7"></script>
-<script src="video-modal.js?v=2"></script>
+<script src="text-layout.js?v=9"></script>
+<script src="video-modal.js?v=8"></script>
 <script src="ticker.js?v=3"></script>
 </body></html>

@@ -80,15 +80,20 @@
       // Use the shaped DOM width to correct the fraction left by whole kashidas.
       const measured = parseFloat(getComputedStyle(run).width);
       if (measured > 0) run.style.transform = 'scaleX(' + (width / measured) + ')';
+      const shown = run.getBoundingClientRect().width;
+      if (shown > width + 0.5) run.style.transform = 'scaleX(' + (width / measured) * (width / shown) + ')';
     }
   }
   function all(root = document) { root.querySelectorAll(selector).forEach(fit); }
   window.kashida = all;
   document.fonts.ready.then(() => all());
+  /* الخطوط قد تُحمَّل بعد أول قياس (خصوصاً الخط العريض): نعيد القياس عند اكتمال تحميلها وبعد تحميل الصفحة */
+  if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => all());
+  window.addEventListener('load', () => { all(); setTimeout(all, 700); setTimeout(all, 2000); });
   let timer;
   window.addEventListener('resize', () => {
     clearTimeout(timer);
-    timer = setTimeout(all, 100);
+    timer = setTimeout(() => { all(); setTimeout(all, 500); }, 100);
   });
 })();
 
