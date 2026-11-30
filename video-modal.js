@@ -44,26 +44,12 @@
   }
   function iframeFallback(hold,d){
     curP=null;curD=d;
-    hold.innerHTML='<iframe src="'+src(d.url)+'" title="'+esc(d.title)+'" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen scrolling="no" frameborder="0"></iframe>';
+    hold.innerHTML='<iframe src="'+src(d.url)+'" title="'+esc(d.title)+'" allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen webkitallowfullscreen mozallowfullscreen scrolling="no" frameborder="0"></iframe>';
   }
+  /* مشغّل فيسبوك الرسمي (iframe): يعرض زر التشغيل الدائري وشريط الأدوات مع التكبير */
   function startPlayer(d){
     var my=++tok,hold=inner.querySelector(".fbhold");if(!hold)return;
-    curP=null;curD=d;
-    var failed=false;
-    loadSDK().then(function(FB){
-      if(my!==tok||!hold.isConnected)return;
-      hold.innerHTML='<div class="fb-video" data-href="'+esc(d.url)+'" data-autoplay="true" data-allowfullscreen="true" data-show-text="false" data-show-captions="false" data-width="1000"></div>';
-      var h=FB.Event.subscribe("xfbml.ready",function(m){
-        if(my!==tok||m.type!=="video")return;
-        var p=m.instance;if(!p)return;
-        curP=p;
-        try{p.unmute();p.setVolume&&p.setVolume(1)}catch(e){}
-        try{p.play()}catch(e){}
-      });
-      FB.XFBML.parse(hold);
-      /* إن لم يظهر المشغّل خلال ثوانٍ نستخدم الإطار العادي */
-      setTimeout(function(){if(my===tok&&hold.isConnected&&!hold.querySelector("iframe")){iframeFallback(hold,d)}},4000);
-    },function(){if(my===tok&&hold.isConnected)iframeFallback(hold,d)});
+    iframeFallback(hold,d);
   }
   function open(card){
     var d=card.dataset;lastFocus=document.activeElement;
