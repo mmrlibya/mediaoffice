@@ -52,3 +52,6 @@
 
 /* area under the decision pages: same dotted/ringed ground as the site background */
 .doc-pages,.doc-view.doc-pages{background:url('images/grain.png') repeat,var(--bg);background-color:var(--bg)}
+
+/* highlighted note under the page intro */
+.sec-head p:nth-of-type(2){color:var(--gold2);font-weight:700}

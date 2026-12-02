@@ -34,3 +34,15 @@
     margin-left:auto;
   }
 }
+
+/* ticker: recessed (inset) strip with one even border; the "latest news" label stays raised */
+.ticker{box-shadow:none;border:1px solid rgba(255,255,255,.2)}
+.ticker .track{background:rgba(30,30,62,.6);box-shadow:inset 0 0 9px rgba(8,8,28,.28)}
+.ticker::after{box-shadow:none}
+.ticker .lbl{background:linear-gradient(135deg,#d0a04e,#b88438);box-shadow:0 0 8px rgba(8,8,28,.45)}
+
+/* ticker strip: dotted grain texture like the site background */
+.ticker .track{background:url('images/grain.png') repeat,var(--bg);background-color:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ticker strip: slightly darker */
+.ticker .track{background:url('images/grain.png') repeat,linear-gradient(rgba(8,8,30,.26),rgba(8,8,30,.26)),var(--bg);background-color:var(--bg)}
