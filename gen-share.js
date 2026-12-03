@@ -8,7 +8,7 @@ const page=(o)=>`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="u
 <meta property="og:type" content="article"><meta property="og:site_name" content="مكتب الإعلام والتواصل | وزارة الثروة البحرية"><meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="${e(o.title)}"><meta property="og:description" content="${e(o.desc)}"><meta property="og:url" content="${o.url}"><meta property="og:image" content="${o.img}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(o.title)}"><meta name="twitter:description" content="${e(o.desc)}"><meta name="twitter:image" content="${o.img}">
-<meta http-equiv="refresh" content="0;url=${o.to}"><script>location.replace(${JSON.stringify(o.to)})</script></head>
+<script>location.replace(${JSON.stringify(o.to)})</script></head>
 <body><p><a href="${o.to}">${e(o.title)}</a></p></body></html>`;
 fs.mkdirSync("n",{recursive:true});fs.mkdirSync("d",{recursive:true});
 for(const n of window.NEWS){const t=Array.isArray(n.content)?n.content[0]:n.content;
