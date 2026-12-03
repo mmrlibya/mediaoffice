@@ -56,7 +56,7 @@
     inner.innerHTML='<button class="m-close" aria-label="إغلاق">×</button>'+
       '<div class="fbv'+(d.vertical==="1"?' vert':'')+'"><div class="fbhold"></div></div>'+
       '<div class="m-body"><h3>'+esc(d.title)+'</h3>'+(d.dateText?'<div class="meta"><span class="calendar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18M8 15h3"/></svg></span> '+esc(d.dateText)+'</div>':'')+
-      '<a class="vlink" href="'+esc(d.url)+'" target="_blank" rel="noopener">فتح على فيسبوك ↗</a>'+(window.mmrShare?mmrShare.html({url:d.url,title:d.title}):'')+'</div>';
+      '<a class="vlink" href="'+esc(d.url)+'" target="_blank" rel="noopener">فتح على فيسبوك ↗</a>'+(window.mmrShare?mmrShare.html({url:d.url,title:d.title,image:(card.querySelector('img')||{}).getAttribute&&card.querySelector('img').getAttribute('src')}):'')+'</div>';
     box.classList.add("open");document.body.style.overflow="hidden";startPlayer(d);var kz=function(){if(window.kashida)window.kashida(inner)};kz();requestAnimationFrame(kz);setTimeout(kz,350);
     box.setAttribute("tabindex","-1");box.focus({preventScroll:true});
   }

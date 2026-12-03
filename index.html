@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="مكتب الإعلام والتواصل | وزارة الثروة البحرية">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f2f55">
-<link rel="stylesheet" href="site.css?v=202612031340">
+<link rel="stylesheet" href="site.css?v=202612031555">
 <style>
 @font-face{
   font-family:'Ara Hamah AlFidaa';
@@ -318,7 +318,7 @@ window.LOGO_FB='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoCAYAAAB65W
 
 </script>
 <script src="site-data.js?v=202612030000"></script>
-<script src="share.js?v=2"></script>
+<script src="share.js?v=3"></script>
 <script>
 const S=(p,w=26,f="none")=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="${f}" stroke="${f==='none'?'currentColor':'none'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICONS={
@@ -459,12 +459,14 @@ const fbFrame=(u,auto,vert)=>`<div class="fbv${vert?' vert':''}"><iframe src="${
 
 /* modal */
 const modal=$("#modal");
+let curNews=null,curParas="";
 function openNews(id,push=true){
-  const n=news.find(x=>x.id===id);if(!n)return;
+  const n=news.find(x=>x.id===id);if(!n)return;curNews=n;
   const paras=(Array.isArray(n.content)?n.content:[n.content||n.summary]).flatMap(p=>String(p).trim().split(/(?<=[.!؟?])\s+(?=[^\s.])/)).map(p=>{p=p.trim();return `<p>${esc(/[.!؟?…:؛]$|["”»]$/.test(p)?p:p+".")}</p>`}).join("");
+  curParas=paras;
   $("#mBox").innerHTML=`<button class="m-close" aria-label="إغلاق">×</button><div class="m-media">${n.video?fbFrame(n.video,false,false):media(n)}</div>
     <div class="m-body"><span class="tag">${esc(n.category)}</span><h3>${esc(n.title)}</h3><div class="meta"><span class="calendar-icon" aria-hidden="true">${ICONS.calendar}</span> ${fmt(n.date)}</div>${paras}
-    ${window.mmrShare?mmrShare.html({url:"https://mmr.id.ly/n/"+n.id+".html",title:n.title}):""}<div class="share"><button data-print>🖨 طباعة</button></div></div>`;
+    ${window.mmrShare?mmrShare.html({url:"https://mmr.id.ly/n/"+n.id+".html",title:n.title,image:n.image}):""}<div class="share"><button data-print>🖨 طباعة</button></div></div>`;
   modal.classList.add("open");document.body.style.overflow="hidden";requestAnimationFrame(()=>window.kashida&&kashida(modal));
   if(push)history.replaceState(null,"","#news-"+id);
 }
@@ -473,7 +475,23 @@ document.addEventListener("click",e=>{
   const o=e.target.closest("[data-open]");if(o){e.preventDefault();openNews(o.dataset.open);return}
   if(e.target.closest(".m-close")||e.target===modal){closeNews();return}
   if(e.target.closest("[data-copy]")){navigator.clipboard&&navigator.clipboard.writeText(location.href);e.target.textContent="✓ تم النسخ"}
-  if(e.target.closest("[data-print]"))window.print();
+  if(e.target.closest("[data-print]")&&curNews){
+    const n=curNews,a=document.createElement("div");a.id="printArea";
+    a.innerHTML=`<table class="pa-t"><thead><tr><td><div class="pa-sp"></div></td></tr></thead><tbody><tr><td>
+      <div class="pa-head"><img src="images/logo.png" alt=""><div class="pa-brand"><b>مكتب الإعلام والتواصل</b><small>وزارة الثروة البحرية بحكومة الوحدة الوطنية</small></div></div>
+      <div class="pa-in"><div class="pa-cat">${esc(n.category)}</div><h1>${esc(n.title)}</h1><div class="pa-date">${fmt(n.date)}</div>
+      ${n.image?`<img class="pa-img" src="${esc(n.image)}" alt="">`:""}<div class="pa-body">${curParas}</div>
+      <div class="pa-foot">رابط الخبر: <bdi dir="ltr">https://mmr.id.ly/n/${esc(n.id)}.html</bdi></div></div>
+    </td></tr></tbody><tfoot><tr><td><div class="pa-sp"></div></td></tr></tfoot></table>`;
+    try{const c=document.createElement("canvas").getContext("2d"),f=(w)=>`${w} 100px "Readex Pro",Tahoma,sans-serif`;
+      c.font=`400 100px "Ara Hamah AlFidaa","Readex Pro",Tahoma,sans-serif`;const wb=c.measureText("مكتب الإعلام والتواصل").width;c.font=`400 100px "Ara Hamah AlFidaa","Readex Pro",Tahoma,sans-serif`;const ws=c.measureText("وزارة الثروة البحرية بحكومة الوحدة الوطنية").width;
+      a.querySelector(".pa-brand").style.setProperty("--pk",(wb/ws).toFixed(4))}catch(_){}
+    document.body.appendChild(a);document.body.classList.add("printing");
+    const done=()=>{document.body.classList.remove("printing");a.remove();window.removeEventListener("afterprint",done)};
+    window.addEventListener("afterprint",done);
+    const imgs=[...a.querySelectorAll("img")].filter(i=>!i.complete);
+    Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(()=>window.print(),50));
+  }
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNews();if(e.key==="Enter"&&e.target.classList.contains("card"))openNews(e.target.dataset.open)});
 if(location.hash.startsWith("#news-"))openNews(decodeURIComponent(location.hash.slice(6)),false);
@@ -511,7 +529,7 @@ $("#nav").onclick=e=>{if(e.target.closest("a"))$("#nav").classList.remove("open"
 
 </script>
 <script src="text-layout.js?v=202611292113"></script>
-<script src="video-modal.js?v=16"></script>
+<script src="video-modal.js?v=17"></script>
 <script src="ticker.js?v=3"></script>
 </body>
 </html>
