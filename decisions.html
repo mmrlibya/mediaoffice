@@ -15,8 +15,11 @@
 <meta name="description" content="نسخ القرارات والبيانات الصادرة عن وزارة الثروة البحرية ومكتب الإعلام والتواصل بصيغة PDF للقراءة والتحميل">
 <meta property="og:title" content="القرارات والبيانات | مكتب الإعلام والتواصل">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://mmr.id.ly/images/logo.png">
+<meta property="og:site_name" content="مكتب الإعلام والتواصل | وزارة الثروة البحرية">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f2f55">
-<link rel="stylesheet" href="site.css?v=202612030100">
+<link rel="stylesheet" href="site.css?v=202612031340">
 <link rel="stylesheet" href="decisions.css?v=202612030017">
 <style>
 @font-face{
@@ -90,7 +93,7 @@
 </footer>
 <button class="to-top" id="toTop" aria-label="أعلى الصفحة">↑</button>
 <script src="site-data.js?v=202612030000"></script>
-<script src="share.js?v=1"></script>
+<script src="share.js?v=2"></script>
 <script>
 document.querySelector("#brandMin").textContent=SITE.ministrySub;
 const nav=document.querySelector("#nav");
@@ -129,7 +132,7 @@ const fbSrc=(u,auto)=>"https://www.facebook.com/plugins/video.php?href="+encodeU
       <div class="meta">${d.number?`<span>رقم ${esc(d.number)}</span>`:""}${d.date?`<span><span class="calendar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18M8 15h3"/></svg></span> ${fmt(d.date)}</span>`:""}</div>
       ${d.summary?`<p>${esc(d.summary)}</p>`:""}
       <div class="doc-actions"><button type="button" class="btn primary" data-read="${esc(d.file)}" data-title="${esc(d.title)}">قراءة</button><a class="btn" href="${esc(d.file)}" download>تحميل PDF</a></div>
-      ${window.mmrShare?mmrShare.html({url:d.file,title:d.title}):""}
+      ${window.mmrShare?mmrShare.html({url:"d/"+d.file.replace(/^.*\//,"").replace(/\.pdf$/,"")+".html",title:d.title}):""}
     </article>`).join(""):'<div class="vempty dbl"><h3>لا توجد نتائج</h3><p>جرّب كلمة بحث أخرى.</p></div>';
     if(window.kashida)window.kashida(grid);
   }
@@ -146,7 +149,7 @@ const fbSrc=(u,auto)=>"https://www.facebook.com/plugins/video.php?href="+encodeU
       let im="";for(let i=1;i<=d.pages;i++){const n=String(i).padStart(2,"0");im+='<figure class="doc-page"><img src="'+esc(d.pagesDir)+'p-'+n+'.jpg" alt="'+esc(title)+' - صفحة '+i+' من '+d.pages+'" loading="'+(i<3?"eager":"lazy")+'" decoding="async"><figcaption>صفحة '+i+' من '+d.pages+'</figcaption></figure>'}
       view='<div class="doc-view doc-pages" tabindex="0">'+im+'</div>';
     }else{view='<div class="doc-view"><iframe src="'+esc(file)+'#view=FitH" title="'+esc(title)+'"></iframe></div>'}
-    inner.innerHTML='<button class="m-close" aria-label="إغلاق">×</button><div class="doc-head"><h3>'+esc(title)+'</h3><div class="doc-head-actions"><a class="btn" href="'+esc(file)+'" target="_blank" rel="noopener">فتح PDF في صفحة مستقلة</a><a class="btn" href="'+esc(file)+'" download>تحميل</a></div></div>'+(window.mmrShare?mmrShare.html({url:file,title:title}).replace('class="shr"','class="shr shr-doc"'):'')+view;
+    inner.innerHTML='<button class="m-close" aria-label="إغلاق">×</button><div class="doc-head"><h3>'+esc(title)+'</h3><div class="doc-head-actions"><a class="btn" href="'+esc(file)+'" target="_blank" rel="noopener">فتح PDF في صفحة مستقلة</a><a class="btn" href="'+esc(file)+'" download>تحميل</a></div></div>'+(window.mmrShare?mmrShare.html({url:"d/"+file.replace(/^.*\//,"").replace(/\.pdf$/,"")+".html",title:title}).replace('class="shr"','class="shr shr-doc"'):'')+view;
     box.classList.add("open");document.body.style.overflow="hidden";
     if(window.kashida)window.kashida(inner);
     inner.querySelector(".m-close").focus()}

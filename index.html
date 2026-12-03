@@ -15,8 +15,11 @@
 <meta name="description" content="المنصة الإعلامية الرسمية لمكتب الإعلام والتواصل بوزارة الثروة البحرية — أخبار ونشاطات وبيانات صحفية.">
 <meta property="og:title" content="مكتب الإعلام والتواصل | وزارة الثروة البحرية">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://mmr.id.ly/images/logo.png">
+<meta property="og:site_name" content="مكتب الإعلام والتواصل | وزارة الثروة البحرية">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f2f55">
-<link rel="stylesheet" href="site.css?v=202612030100">
+<link rel="stylesheet" href="site.css?v=202612031340">
 <style>
 @font-face{
   font-family:'Ara Hamah AlFidaa';
@@ -315,7 +318,7 @@ window.LOGO_FB='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoCAYAAAB65W
 
 </script>
 <script src="site-data.js?v=202612030000"></script>
-<script src="share.js?v=1"></script>
+<script src="share.js?v=2"></script>
 <script>
 const S=(p,w=26,f="none")=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="${f}" stroke="${f==='none'?'currentColor':'none'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICONS={
@@ -461,7 +464,7 @@ function openNews(id,push=true){
   const paras=(Array.isArray(n.content)?n.content:[n.content||n.summary]).flatMap(p=>String(p).trim().split(/(?<=[.!؟?])\s+(?=[^\s.])/)).map(p=>{p=p.trim();return `<p>${esc(/[.!؟?…:؛]$|["”»]$/.test(p)?p:p+".")}</p>`}).join("");
   $("#mBox").innerHTML=`<button class="m-close" aria-label="إغلاق">×</button><div class="m-media">${n.video?fbFrame(n.video,false,false):media(n)}</div>
     <div class="m-body"><span class="tag">${esc(n.category)}</span><h3>${esc(n.title)}</h3><div class="meta"><span class="calendar-icon" aria-hidden="true">${ICONS.calendar}</span> ${fmt(n.date)}</div>${paras}
-    ${window.mmrShare?mmrShare.html({url:"https://mmr.id.ly/#news-"+n.id,title:n.title}):""}<div class="share"><button data-print>🖨 طباعة</button></div></div>`;
+    ${window.mmrShare?mmrShare.html({url:"https://mmr.id.ly/n/"+n.id+".html",title:n.title}):""}<div class="share"><button data-print>🖨 طباعة</button></div></div>`;
   modal.classList.add("open");document.body.style.overflow="hidden";requestAnimationFrame(()=>window.kashida&&kashida(modal));
   if(push)history.replaceState(null,"","#news-"+id);
 }
