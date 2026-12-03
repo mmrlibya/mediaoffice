@@ -15,4 +15,4 @@ fs.mkdirSync("n",{recursive:true});fs.mkdirSync("d",{recursive:true});
 for(const n of window.NEWS){const t=Array.isArray(n.content)?n.content[0]:n.content;
  fs.writeFileSync(`n/${n.id}.html`,page({title:n.title,desc:cut(n.summary||t),url:`${SITE}n/${n.id}.html`,img:abs(n.image||"images/logo.png"),to:`${SITE}#news-${n.id}`}))}
 for(const d of window.DOCS){const slug=d.file.replace(/^.*\//,"").replace(/\.pdf$/,"");
- fs.writeFileSync(`d/${slug}.html`,page({title:d.title,desc:d.summary||d.title,url:`${SITE}d/${slug}.html`,img:abs(d.thumb||"images/logo.png"),to:`${SITE}decisions.html`}))}
+ fs.writeFileSync(`d/${slug}.html`,page({title:d.title,desc:d.summary||d.title,url:`${SITE}d/${slug}.html`,img:abs(d.thumb||"images/logo.png"),to:`${SITE}decisions.html#${slug}`}))}
