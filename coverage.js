@@ -52,7 +52,13 @@
     update();
     if (!form.reportValidity()) return null;
     const subject = [field('action').value, field('org').value.trim(), field('title').value.trim()].join(' | ');
-    const lines = ['السيد مدير مكتب الإعلام والتواصل', 'تحية طيبة،', ''];
+    const intro = [
+      'يرجى التكرم بتغطية النشاط وفق البيانات الموضحة أدناه:',
+      'نفيدكم بوجود تعديل على النشاط الموضحة بياناته أدناه:',
+      'نفيدكم بتأجيل النشاط الموضحة بياناته أدناه:',
+      'نفيدكم بإلغاء النشاط الموضحة بياناته أدناه:'
+    ][field('action').selectedIndex] || 'يرجى التكرم بتغطية النشاط وفق البيانات الموضحة أدناه:';
+    const lines = ['السيد مدير مكتب الإعلام والتواصل', 'تحية طيبة،', '', intro, ''];
     for (const input of form.querySelectorAll('[name]')) {
       if (input.disabled || !input.value.trim()) continue;
       if (input.name === 'media') {
@@ -64,10 +70,13 @@
     }
     return {subject, body: lines.join('\r\n')};
   }
+  function fullText(message) {
+    return 'إلى: ' + recipient + '\nالموضوع: ' + message.subject + '\n' + '─'.repeat(28) + '\n' + message.body;
+  }
   async function copyRequest() {
     const message = compose();
     if (!message) return;
-    const text = 'إلى: ' + recipient + '\nالموضوع: ' + message.subject + '\n\n' + message.body;
+    const text = fullText(message);
     try {
       await navigator.clipboard.writeText(text);
       status.textContent = 'نُسخ نص الطلب. يمكنك لصقه في بريدك وإضافة المرفقات ثم إرساله.';
@@ -84,7 +93,7 @@
     event.preventDefault();
     const message = compose();
     if (!message) return;
-    manual.value = 'إلى: ' + recipient + '\nالموضوع: ' + message.subject + '\n\n' + message.body;
+    manual.value = fullText(message);
     manual.hidden = false;
     document.querySelector('#deliveryOptions').hidden = false;
     status.textContent = 'الرسالة جاهزة للمراجعة. اختر بريدك أو انسخ النص، ثم أضف المرفقات وأرسل الطلب من حسابك.';

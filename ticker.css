@@ -36,7 +36,7 @@
 }
 
 /* ticker: recessed (inset) strip with one even border; the "latest news" label stays raised */
-.ticker{box-shadow:none;border:1px solid rgba(255,255,255,.2)}
+.ticker{box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.2)}
 .ticker .track{background:rgba(30,30,62,.6);box-shadow:inset 0 0 9px rgba(8,8,28,.28)}
 .ticker::after{box-shadow:none}
 .ticker .lbl{background:linear-gradient(135deg,#d0a04e,#b88438);box-shadow:0 0 8px rgba(8,8,28,.45)}

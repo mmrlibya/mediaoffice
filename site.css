@@ -953,14 +953,14 @@ header.top::before{box-shadow:0 8px 16px -8px rgba(8,8,28,.38),0 2px 4px rgba(8,
 .dbl,.card,.vcard,.doc-card,.plat,.srv{
   background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.045) 45%,rgba(255,255,255,.03) 75%,rgba(213,176,111,.06))!important;
   -webkit-backdrop-filter:blur(2px) saturate(1.15);backdrop-filter:blur(2px) saturate(1.15);
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.1)
+  box-shadow:var(--shadow)
 }
 
 /* glass on every remaining card-like box */
 .stat,.policy-card,.c-card,.directory-card,.vempty,.coverage .notice,.coverage fieldset,.coverage .delivery{
   background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.045) 45%,rgba(255,255,255,.03) 75%,rgba(213,176,111,.06))!important;
   -webkit-backdrop-filter:blur(2px) saturate(1.15);backdrop-filter:blur(2px) saturate(1.15);
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.1)
+  box-shadow:var(--shadow)
 }
 .dbl,.card,.vcard,.doc-card,.plat,.srv,.stat,.policy-card,.c-card,.c-cta,.directory-card,.vempty,.coverage .notice,.coverage fieldset,.coverage .delivery,.policy section,.privacy section{
   -webkit-backdrop-filter:blur(2px) saturate(1.15)!important;backdrop-filter:blur(2px) saturate(1.15)!important}
@@ -974,7 +974,7 @@ header.top::before{box-shadow:0 8px 16px -8px rgba(8,8,28,.38),0 2px 4px rgba(8,
 .policy-card section{position:relative;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:0;
   background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.045) 45%,rgba(255,255,255,.03) 75%,rgba(213,176,111,.06))!important;
   -webkit-backdrop-filter:blur(2px) saturate(1.15)!important;backdrop-filter:blur(2px) saturate(1.15)!important;
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.1)}
+  box-shadow:var(--shadow)}
 .policy-card section::before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.08);pointer-events:none}
 .policy-card section{padding:clamp(20px,4vw,34px)!important;margin:22px 0 0!important;border:1px solid var(--line)!important}
 
@@ -1013,3 +1013,68 @@ header.top::before{box-shadow:0 8px 16px -8px rgba(8,8,28,.38),0 2px 4px rgba(8,
   #printArea p{margin:0 0 9px;text-align:justify;orphans:3;widows:3}
   #printArea .pa-foot{margin-top:18px;padding-top:8px;border-top:1px solid #bbb;font-size:9.5pt;color:#555}
 }
+/* share icons = footer icon size (38px, 18px svg, 10px gap) */
+.shr{gap:10px;max-width:none;width:100%;justify-content:center}
+.shr a,.shr button,.shr-doc a,.shr-doc button{flex:none!important;width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;aspect-ratio:auto!important;padding:0}
+.shr svg{width:18px!important;height:18px!important}
+.shr-doc{flex:none;margin:0;padding:10px 20px;border-bottom:0;border-top:1px solid var(--line)}
+@media(max-width:520px){.shr{gap:8px}.shr a,.shr button,.shr-doc a,.shr-doc button{width:38px!important;height:38px!important}}
+/* divider above share row */
+.shr:not(.shr-doc){border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+/* header logo: whole logo (with its ring) turns, rests, then a smooth shine */
+@media(prefers-reduced-motion:no-preference){
+.logo{position:relative;isolation:isolate;animation:logoTurn 7s cubic-bezier(.45,0,.2,1) 1.2s infinite;will-change:transform}
+.logo::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+background:linear-gradient(108deg,transparent 8%,rgba(255,255,255,.04) 22%,rgba(255,255,255,.14) 36%,rgba(255,255,255,.26) 50%,rgba(255,255,255,.14) 64%,rgba(255,255,255,.04) 78%,transparent 92%);
+transform:translateX(-100%);animation:logoShine 7s ease-in-out 1.2s infinite}
+}
+@keyframes logoTurn{0%{transform:perspective(400px) rotateY(0)}20%,100%{transform:perspective(400px) rotateY(360deg)}}
+@keyframes logoShine{0%,22%{transform:translateX(-100%)}62%,100%{transform:translateX(100%)}}
+
+/* hero text block: framed like the site cards (line + inner frame + glass) */
+.hero-grid>div:first-child{position:relative;padding:36px 40px;border:1px solid var(--line);border-radius:0;
+background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.045) 45%,rgba(255,255,255,.03) 75%,rgba(213,176,111,.06));
+-webkit-backdrop-filter:blur(2px) saturate(1.15);backdrop-filter:blur(2px) saturate(1.15);
+box-shadow:var(--shadow)}
+.hero-grid>div:first-child::before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.08);pointer-events:none}
+@media(max-width:900px){.hero-grid>div:first-child{padding:26px 22px}}
+/* hero frame: equal inner spacing on all sides, buttons centered */
+.hero-grid>div:first-child{padding:36px}
+.hero-grid>div:first-child h1{margin-top:-10px}
+.hero-grid>div:first-child .btns{justify-content:center;margin-bottom:0}
+.hero-grid>div:first-child>*:last-child{margin-bottom:0}
+@media(max-width:900px){.hero-grid>div:first-child{padding:26px 22px}.hero-grid>div:first-child h1{margin-top:-6px}}
+/* hero frame: measured so the gap from the inner frame to the content is equal on all four sides */
+.hero-grid>div:first-child{padding-bottom:28px}
+.hero-grid>div:first-child h1{margin-top:-6px}
+@media(max-width:900px){.hero-grid>div:first-child{padding-bottom:15px}.hero-grid>div:first-child h1{margin-top:-7px}}
+/* hero emblem: no surrounding circles */
+.emblem .ring::before,.emblem .ring::after{display:none!important}
+/* hero title in the site gold */
+.hero h1{color:var(--gold2)}
+/* hero paragraphs in white */
+.hero p.lead,.hero .lead{color:#fff}
+/* platform names in gold */
+#plats .plat h3,.plat h3{color:var(--gold2)}
+/* header office name in gold (ministry line unchanged) */
+#brandOffice,.brand b{color:var(--gold2)}
+/* hero text frame: even surrounding shadow (same as the featured-news card) */
+.hero-grid>div:first-child{box-shadow:0 0 14px rgba(8,8,30,.3),0 0 4px rgba(8,8,30,.14)}
+/* hero text card: lighter glass + two outward-rounded corners (top-left, bottom-right) */
+.hero-grid>div:first-child{border-radius:26px 0 26px 0;
+background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.02) 45%,rgba(255,255,255,.012) 75%,rgba(213,176,111,.03))}
+.hero-grid>div:first-child::before{border-radius:20px 0 20px 0}
+/* gap between the flag bar and the "featured news" title = gap under the other section dividers */
+#home{padding-bottom:0}
+/* uniform spacing above every main heading: previous block's bottom -> heading = same as flag bar -> "featured news" */
+#featured,#news,#videos,#about,#platforms{padding-bottom:0}
+.stats{padding-bottom:0}
+
+/* روابط التذييل: بحجم وخط عبارة «كافة الحقوق» */
+footer .f1,footer .ministry-site a,footer .ministry-site a span{font-size:14px;font-weight:400;line-height:1.9}
+footer .ministry-site a svg{width:14px;height:14px}
+footer .f-follow{font-size:14px;line-height:1.9}
+
+/* عنوان الواجهة: تدرج ذهبي مثل مستطيل «أحدث الأخبار» */
+.hero h1{background:linear-gradient(135deg,#e4bc75,#d0a04e 45%,#b88438);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero h1{background:linear-gradient(90deg,#c4933f,#efca86 50%,#c4933f);-webkit-background-clip:text;background-clip:text}

@@ -107,3 +107,14 @@
 
 /* تنبيه مهم: بلا الخط الأحمر العريض على الجانب، بنفس حد الإطار الرفيع */
 .coverage .warn{border-inline-start:1px solid rgba(255,107,107,.55)}
+
+/* form fields: square corners */
+.coverage input,.coverage select,.coverage textarea,.coverage button,.coverage .btn,.coverage input:not([type=checkbox]){border-radius:0!important}
+
+/* القوائم: سهم مخصص بمسافة مريحة وحدود متساوية من الجهات الأربع */
+.coverage select{-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d6a85a' stroke-width='1.8'/%3E%3C/svg%3E"),linear-gradient(180deg,#26264a,#2d2d54);
+  background-repeat:no-repeat,no-repeat;background-position:left 16px center,0 0;background-size:12px 8px,100% 100%;
+  padding-inline:14px 40px;padding-left:40px;padding-right:14px;border:1px solid rgba(255,255,255,.2)}
+.coverage .schedule-parts select{padding-left:32px;padding-right:8px;background-position:left 11px center,0 0}
+.coverage input:not([type=checkbox]),.coverage select,.coverage textarea{border-width:1px;border-style:solid;outline-offset:0}
