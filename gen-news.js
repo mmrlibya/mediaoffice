@@ -72,8 +72,16 @@ const rel = html => html
 const headerHtml = rel(take(/<header class="top"[\s\S]*?<\/header>/, "الترويسة"))
   .replace('<small id="brandMin"></small>', `<small id="brandMin">${esc(MIN_SUB)}</small>`);
 const footerHtml = rel(take(/<footer id="footer">[\s\S]*?<\/footer>/, "التذييل"));
+/* شريط الأخبار + الطقس البحري: الأخبار تُرسَم ثابتة في HTML (بلا JS ولا طلبات ولا قفزة)، والطقس يُحدَّث بـ weather.js المؤجَّل */
+const tkRaw = take(/<div class="tk-block">[\s\S]*?(?=<main)/, "كتلة الشريطين");
+const tkItems = [0, 1].map(copy => NEWS.slice(0, 6).map(n =>
+  `<a href="/n/${encodeURIComponent(n.id)}.html"${copy ? ' tabindex="-1" aria-hidden="true"' : ""}>${esc(n.title)}</a>`).join("")).join("");
+const tickerHtml = tkRaw
+  .replace(' hidden data-home="./"', "")
+  .replace('<div class="run" id="tickerRun"></div>', `<div class="run" id="tickerRun">${tkItems}</div>`);
 const toTopHtml = '<button class="to-top" id="toTop" aria-label="أعلى الصفحة">↑</button>';
 const cssVer = (dir.match(/site\.css\?v=(\d+)/) || [, "1"])[1];
+const weatherVer = (dir.match(/weather\.js\?v=(\d+)/) || [, "1"])[1];
 const tickerVer = (dir.match(/ticker\.css\?v=(\d+)/) || [, "1"])[1];
 const favicons = (dir.match(/<link rel="icon"[\s\S]*?<link rel="me"[^>]*>/) || [""])[0]
   .replace(/(href)="([^"#]*)"/g, (a, k, v) => /^(https?:)/.test(v) ? a : `${k}="../${v}"`);
@@ -144,7 +152,7 @@ function shell(o) {
 <script>(function(d){var h=d.documentElement,f=d.fonts;if(!f||!f.load)return;h.className+=" fp";var t=setTimeout(done,1200);function done(){clearTimeout(t);h.className=h.className.replace(/\\s*\\bfp\\b/,"")}Promise.all(["400","500","600","700"].map(function(w){return f.load(w+" 1em 'Readex Pro'")}).concat(f.load("400 1em 'Ara Hamah AlFidaa'"))).then(done,done)})(document)</script>
 ${brandStyle}
 <link rel="stylesheet" href="../ticker.css?v=${tickerVer}">
-<link rel="stylesheet" href="../article.css?v=${cssVer}">
+<link rel="stylesheet" href="../article.css?v=202612092200${cssVer}">
 ${favicons}
 </head>
 <body>
@@ -154,7 +162,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 ${headerHtml}
-<main class="container article-main">
+${tickerHtml}<main class="container article-main">
 ${o.main}
   <a class="directory-return btn primary" href="../">العودة إلى الرئيسية</a>
 </main>
@@ -184,6 +192,7 @@ ${toTopHtml}
 })();
 </script>
 <script src="../text-layout.js?v=202612070030"></script>
+<script defer src="../weather.js?v=${weatherVer}"></script>
 <script defer src="../cookie-consent.js?v=2"></script>
 </body>
 </html>

@@ -1,6 +1,5 @@
 /* صفحات المقالات المستقلة n/*.html — تكمّل site.css بنفس هوية الموقع */
-html.article-page{--tk:0px}
-.article-main{padding-block:calc(112px + var(--tk,0px)) 72px;max-width:900px}
+.article-main{padding-block:calc(133px + var(--tk) + var(--tkw)) 72px;max-width:900px}
 .art-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:18px;font-size:.9rem;color:var(--dim)}
 .art-crumbs a{color:var(--gold2)}
 .art-crumbs a:hover{text-decoration:underline}
@@ -28,7 +27,7 @@ html.article-page{--tk:0px}
 .art-more-cat{color:var(--gold2);font-size:.82rem;font-weight:700}
 .art-more-t{color:#fff;font-weight:700;line-height:1.75;font-size:.98rem}
 .art-more-d{color:var(--dim);font-size:.84rem}
-@media(max-width:760px){.art-more li{flex-basis:100%}.article-main{padding-top:calc(96px + var(--tk,0px))}}
+@media(max-width:760px){.art-more li{flex-basis:100%}.article-main{padding-top:calc(133px + var(--tk) + var(--tkw))}}
 @media print{header.top,footer,.to-top,.art-share,.art-back,.art-more,.art-crumbs{display:none!important}.art{border:0;box-shadow:none}.art-text p{color:#000}.art-head h1{color:#000}}
 
 /* صفحات القرارات والوثائق d/*.html */

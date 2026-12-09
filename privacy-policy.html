@@ -45,7 +45,7 @@
 <meta name="twitter:description" content="سياسة خصوصية موقع مكتب الإعلام والتواصل وبيانات طلبات التغطية الإعلامية">
 <meta name="twitter:image" content="https://mmr.id.ly/images/logo.png">
 <meta name="theme-color" content="#2f2f55">
-<link rel="stylesheet" href="site.css?v=202612080200">
+<link rel="stylesheet" href="site.css?v=202612092350">
 <script>(function(d){var h=d.documentElement,f=d.fonts;if(!f||!f.load)return;h.className+=" fp";var t=setTimeout(done,1200);function done(){clearTimeout(t);h.className=h.className.replace(/\s*\bfp\b/,"")}Promise.all(["400","500","600","700"].map(function(w){return f.load(w+" 1em 'Readex Pro'")}).concat(f.load("400 1em 'Ara Hamah AlFidaa'"))).then(done,done)})(document)</script>
 <style>
 .brand b,.brand small{font-family:'Ara Hamah AlFidaa','Readex Pro',sans-serif;font-weight:400;line-height:1.22}
@@ -65,7 +65,7 @@
 .policy-card p+p{margin-top:9px}
 .policy-card a{color:var(--gold2);text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="ticker.css?v=202612050200">
+<link rel="stylesheet" href="ticker.css?v=202612092350">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
@@ -102,9 +102,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="burger" id="burger" aria-label="القائمة">☰</button>
   </div>
 </header>
+<div class="tk-block">
 <div class="ticker" id="tickerWrap" hidden data-home="./">
-  <div class="lbl">أحدث الأخبار</div>
+  <div class="lbl"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>أحدث الأخبار</span></div>
   <div class="track"><div class="ticker-window"><div class="run" id="tickerRun"></div></div></div>
+</div>
+<div class="ticker wx" id="wxBar" role="region" aria-label="حالة الطقس البحري للسواحل الليبية">
+  <div class="lbl"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg><span>الطقس البحري</span></div>
+  <div class="track"><div class="ticker-window"><div class="run" id="wxRun">جاري تحديث بيانات الطقس البحري للسواحل الليبية...</div></div></div>
+</div>
 </div>
 <main class="directory container privacy">
   <div class="sec-head">
@@ -120,7 +126,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>عند مراسلة المكتب، نتلقّى عنوان بريدك أو رقم واتساب بحسب القناة التي تختارها، ومحتوى رسالتك وأي ملفات ترفقها. وفي طلب التغطية، تشمل البيانات اسم الجهة المنظّمة وبيانات المنسق وموعد النشاط ومكانه والجهات المشاركة ونوع التغطية المطلوبة.</p>
       <p>يُجهّز نموذج التغطية المسودة داخل متصفحك. عند اختيار «فتح في Gmail» تُنقل بيانات المسودة إلى Gmail لفتح رسالة جديدة، وعند اختيار تطبيق البريد تُمرَّر إليه. تصل الرسالة إلى المكتب بعد إرسالها من بريدك. ويمكنك أيضًا نسخ النص ومراجعته وإضافة المرفقات بنفسك.</p>
       <p>عند استخدام نموذج «تواصل معنا» تُرسَل البيانات التي تكتبها (الاسم والبريد الإلكتروني والهاتف والصفة والموضوع ونص الرسالة) عبر خدمة Web3Forms إلى بريد المكتب الرسمي، ولا يحفظها الموقع. نستخدمها للرد على رسالتك فقط.</p>
-      <p>تضم صفحة «تواصل معنا» خريطة مضمّنة من خرائط جوجل تُحمَّل عند الوصول إليها في الصفحة، وقد تتلقى جوجل بيانات تقنية عن اتصالك وفق سياستها الخاصة.</p></section>
+      <p>تضم صفحة «تواصل معنا» خريطة مضمّنة من خرائط جوجل تُحمَّل عند الوصول إليها في الصفحة، وقد تتلقى جوجل بيانات تقنية عن اتصالك وفق سياستها الخاصة.</p>
+      <p>يعرض القسم الخدمي «حالة الطقس البحري والصيد» في الصفحة الرئيسية بيانات من خدمة Open-Meteo المجانية، ويرسل متصفحك لها إحداثيات المدينة الساحلية التي تختارها فقط، ويحفظ الموقع نتيجة آخر طلب في متصفحك لمدة 30 دقيقة.</p></section>
     <section><h2><svg class="h-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2"/><path d="M10 17h10"/><circle cx="8" cy="17" r="2"/></svg><span>كيف يستخدم المكتب المعلومات؟</span></h2>
       <p>نستخدم بيانات المراسلات للرد على الاستفسارات. ونستخدم بيانات طلبات التغطية للتواصل مع المنسق، وترتيب التصوير والدخول إلى موقع النشاط، ومتابعة التعديلات، وتوثيق الطلب والتكليف وما أُنجز ضمن سجلات المكتب وتقاريره.</p></section>
     <section><h2><svg class="h-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg><span>إحصاءات الزيارة وملفات الارتباط</span></h2>
@@ -144,7 +151,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 <button class="to-top" id="toTop" aria-label="أعلى الصفحة">↑</button>
-<script src="site-data.js?v=202612040140"></script>
+<script src="site-data.js?v=202612091600"></script>
 <script>
 document.querySelector("#brandMin").textContent=SITE.ministrySub;
 const nav=document.querySelector("#nav");
@@ -174,4 +181,5 @@ toTop.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: 
 <script src="text-layout.js?v=202612070030"></script>
 <script defer src="cookie-consent.js?v=2"></script>
 <script src="ticker.js?v=4"></script>
+<script defer src="weather.js?v=202612092350"></script>
 </body></html>

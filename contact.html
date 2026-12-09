@@ -45,7 +45,7 @@
 <meta name="twitter:description" content="بيانات التواصل الرسمية لمكتب الإعلام والتواصل بوزارة الثروة البحرية، ونموذج مراسلة إلكتروني للاستفسارات الإعلامية وطلبات التصريح والمقابلة والملاحظات.">
 <meta name="twitter:image" content="https://mmr.id.ly/images/logo.png">
 <meta name="theme-color" content="#2f2f55">
-<link rel="stylesheet" href="site.css?v=202612080200">
+<link rel="stylesheet" href="site.css?v=202612092350">
 <script>(function(d){var h=d.documentElement,f=d.fonts;if(!f||!f.load)return;h.className+=" fp";var t=setTimeout(done,1200);function done(){clearTimeout(t);h.className=h.className.replace(/\s*\bfp\b/,"")}Promise.all(["400","500","600","700"].map(function(w){return f.load(w+" 1em 'Readex Pro'")}).concat(f.load("400 1em 'Ara Hamah AlFidaa'"))).then(done,done)})(document)</script>
 <style>
 .brand b,.brand small{font-family:'Ara Hamah AlFidaa','Readex Pro',sans-serif;font-weight:400;line-height:1.22}
@@ -53,8 +53,8 @@
 .brand small{display:block;font-size:clamp(.96rem,1.45vw,1.19rem);margin-top:3px}
 @media(max-width:480px){.brand{gap:9px}.brand small{max-width:18em}}
 </style>
-<link rel="stylesheet" href="contact.css?v=2">
-<link rel="stylesheet" href="ticker.css?v=202612050200">
+<link rel="stylesheet" href="contact.css?v=6">
+<link rel="stylesheet" href="ticker.css?v=202612092350">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
@@ -91,9 +91,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="burger" id="burger" aria-label="القائمة">☰</button>
   </div>
 </header>
+<div class="tk-block">
 <div class="ticker" id="tickerWrap" hidden data-home="./">
-  <div class="lbl">أحدث الأخبار</div>
+  <div class="lbl"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>أحدث الأخبار</span></div>
   <div class="track"><div class="ticker-window"><div class="run" id="tickerRun"></div></div></div>
+</div>
+<div class="ticker wx" id="wxBar" role="region" aria-label="حالة الطقس البحري للسواحل الليبية">
+  <div class="lbl"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg><span>الطقس البحري</span></div>
+  <div class="track"><div class="ticker-window"><div class="run" id="wxRun">جاري تحديث بيانات الطقس البحري للسواحل الليبية...</div></div></div>
+</div>
 </div>
 <main class="directory container contact">
   <div class="sec-head">
@@ -104,19 +110,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="c-card dbl" aria-labelledby="c-direct">
       <h2 id="c-direct">بيانات التواصل المباشر</h2>
       <dl class="c-list">
-        <div><dt>الجهة</dt><dd>مكتب الإعلام والتواصل – وزارة الثروة البحرية بحكومة الوحدة الوطنية</dd></div>
-        <div><dt>البريد الإلكتروني الرسمي</dt><dd><a href="mailto:mediaoffice@mmr.gov.ly" dir="ltr">mediaoffice@mmr.gov.ly</a></dd></div>
-        <div><dt>هاتف المكتب / واتساب الرسمي</dt><dd><a href="tel:+218929032712" dir="ltr">+218 929032712</a><a class="c-wa" href="https://wa.me/218929032712" target="_blank" rel="noopener">مراسلة عبر واتساب</a></dd></div>
-        <div><dt>المقر</dt><dd>طرابلس – ليبيا</dd></div>
+        <div><dt><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/></svg><span>الجهة</span></dt><dd>مكتب الإعلام والتواصل – وزارة الثروة البحرية بحكومة الوحدة الوطنية</dd></div>
+        <div><dt><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>البريد الإلكتروني الرسمي</span></dt><dd><a href="mailto:mediaoffice@mmr.gov.ly" dir="ltr">mediaoffice@mmr.gov.ly</a></dd></div>
+        <div><dt><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>هاتف المكتب / واتساب الرسمي</span></dt><dd class="c-phone"><a href="tel:+218929032712" dir="ltr">+218 929032712</a><a class="c-wa" href="https://wa.me/218929032712" target="_blank" rel="noopener">مراسلة عبر واتساب</a></dd></div>
+        <div><dt><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>المقر</span></dt><dd>أبو ستة، طرابلس، ليبيا</dd></div>
       </dl>
       <div class="c-map">
-        <div class="c-map-box"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3031.578775269894!2d13.22278302487329!3d32.89807317779044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13a893bf0003fda1%3A0x9b21271c8a7efe2f!2z2YjYstin2LHYqSDYp9mE2KvYsdmI2Kkg2KfZhNio2K3YsdmK2Kkg2KjYrdmD2YjZhdipINin2YTZiNit2K_YqSDYp9mE2YjYt9mG2YrYqQ!5e1!3m2!1sar!2sly!4v1796689333274!5m2!1sar!2slyخريطة موقع مقر وزارة الثروة البحرية بحكومة الوحدة الوطنية في طرابلس" width="100%" height="220" style="border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe></div>
-        <a class="c-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=32.8980732,13.2227830" target="_blank" rel="noopener">فتح الموقع في خرائط جوجل ↗</a>
+        <div class="c-map-box"><iframe src="https://maps.google.com/maps?q=32.89807486685418,13.220206092663277&amp;t=k&amp;z=18&amp;hl=ar&amp;output=embed" width="100%" height="220" style="border:0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen=""></iframe></div>
+        <a class="c-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=32.89807486685418,13.220206092663277" target="_blank" rel="noopener"><span>فتح الموقع في خرائط <span class="nw">جوجل<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m0-6L10 14M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></svg></span></span></a>
       </div>
-      <nav class="c-quick" aria-label="روابط سريعة">
-        <a class="btn outline" href="directory.html">دليل الصفحات المعتمدة</a>
+      <div class="c-quick" role="group" aria-label="روابط سريعة">
+        <a class="btn outline" href="directory.html">دليل الحسابات الموثقة</a>
         <a class="btn outline" href="coverage.html">نموذج طلب التغطية الإعلامية</a>
-      </nav>
+      </div>
     </section>
     <section class="c-card dbl" aria-labelledby="c-form">
       <h2 id="c-form">راسلنا إلكترونياً</h2>
@@ -148,7 +154,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 <button class="to-top" id="toTop" aria-label="أعلى الصفحة">↑</button>
-<script src="site-data.js?v=202612040140"></script>
+<script src="site-data.js?v=202612091600"></script>
 <script>
 document.querySelector("#brandMin").textContent=SITE.ministrySub;
 const nav=document.querySelector("#nav"),burger=document.querySelector("#burger"),header=document.querySelector("#top"),toTop=document.querySelector("#toTop");
@@ -163,4 +169,5 @@ toTop.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: 
 <script src="text-layout.js?v=202612070030"></script>
 <script defer src="cookie-consent.js?v=2"></script>
 <script src="ticker.js?v=4"></script>
+<script defer src="weather.js?v=202612092350"></script>
 </body></html>

@@ -46,3 +46,27 @@
 
 /* ticker strip: slightly darker */
 .ticker .track{background:url('images/grain.png') repeat,linear-gradient(rgba(8,8,30,.26),rgba(8,8,30,.26)),var(--bg);background-color:var(--bg)}
+
+/* ---------- كتلة الشريطين الموحدة (الأخبار + الطقس البحري) ---------- */
+.tk-block{position:absolute;top:103px;left:0;right:0;z-index:49;width:min(1250px,92%);margin:0 auto;height:calc(var(--tk) * 2 + 3px);border:1px solid rgba(201,160,79,.45);box-shadow:var(--shadow);overflow:hidden;box-sizing:border-box}
+@media (min-width:1280px){.tk-block{width:min(1440px,96%)}}
+.tk-block .ticker,.tk-block .ticker:not([data-editor]){position:relative;top:auto;left:auto;right:auto;width:100%;margin:0;border:0;box-shadow:none}
+.tk-block .ticker.wx{height:calc(var(--tk) + 1px);border-top:1px solid rgba(255,255,255,.14)}
+.tk-block .ticker[hidden]{display:flex;visibility:hidden}
+.tk-block .lbl{width:165px;padding:0 0 0 16px;justify-content:center;gap:8px;box-shadow:none}
+.tk-block .lbl svg{flex:none}
+.tk-block .track{margin-right:-16px}
+.tk-block .ticker:first-child .lbl{clip-path:polygon(0 0,100% 0,100% 100%,16px 100%)}
+.tk-block .ticker.wx .lbl{clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);background:linear-gradient(135deg,#0d7a99 0%,#095970 100%);color:#fff}
+.tk-block .ticker:first-child .lbl{background:linear-gradient(135deg,#d8ab54 0%,#b88935 100%);color:#1e1d3b}
+.ticker.wx .run{font-size:.9rem}
+.ticker.wx .run:not(.go){animation:none;transform:none;color:var(--muted);width:100%;justify-content:center;text-align:center;padding:0 24px 0 40px}
+.ticker.wx .wi{display:inline-flex;align-items:center;gap:10px;color:var(--txt)}
+.ticker.wx .wi b{color:var(--gold2);font-weight:700}
+.ticker.wx .wi i{font-style:normal;color:var(--gold)}
+.ticker.wx .wi em{font-style:normal;font-weight:600;font-size:.82rem;line-height:1.5;padding:0 12px;border:1px solid;border-radius:50px;color:#fff}
+.ticker.wx em[data-s=ok]{color:#8ff0b9;border-color:#2fbf7a;background:rgba(2,136,73,.25)}
+.ticker.wx em[data-s=warn]{color:#ffd08a;border-color:#f0a53a;background:rgba(214,128,20,.25)}
+.ticker.wx em[data-s=bad]{color:#ffb3b6;border-color:#ff8a8d;background:rgba(178,42,54,.32)}
+.ticker.wx em[data-s=na]{color:var(--muted);border-color:rgba(255,255,255,.3)}
+@media(prefers-reduced-motion:reduce){.ticker.wx .run.go{animation:none}}

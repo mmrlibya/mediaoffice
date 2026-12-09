@@ -45,7 +45,7 @@
 <meta name="twitter:description" content="المنصة الرسمية لمكتب الإعلام والتواصل بوزارة الثروة البحرية - أخبار ونشاطات وفعاليات.">
 <meta name="twitter:image" content="https://mmr.id.ly/images/logo.png">
 <meta name="theme-color" content="#2f2f55">
-<link rel="stylesheet" href="site.css?v=202612080200">
+<link rel="stylesheet" href="site.css?v=202612092350">
 <script>(function(d){var h=d.documentElement,f=d.fonts;if(!f||!f.load)return;h.className+=" fp";var t=setTimeout(done,1200);function done(){clearTimeout(t);h.className=h.className.replace(/\s*\bfp\b/,"")}Promise.all(["400","500","600","700"].map(function(w){return f.load(w+" 1em 'Readex Pro'")}).concat(f.load("400 1em 'Ara Hamah AlFidaa'"))).then(done,done)})(document)</script>
 <style>
 .brand b,.brand small,#officeName,#officeEn{font-family:'Ara Hamah AlFidaa','Readex Pro',sans-serif;font-weight:400}
@@ -58,7 +58,7 @@
 .brand small{display:block;font-size:clamp(.96rem,1.45vw,1.19rem);margin-top:3px}
 @media(max-width:480px){.brand{gap:9px}.brand small{max-width:18em}}
 </style>
-<link rel="stylesheet" href="ticker.css?v=202612050200">
+<link rel="stylesheet" href="ticker.css?v=202612092350">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
@@ -97,9 +97,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 <!-- Ticker -->
+<div class="tk-block">
 <div class="ticker" id="tickerWrap" hidden data-home="">
-  <div class="lbl">أحدث الأخبار</div>
+  <div class="lbl"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>أحدث الأخبار</span></div>
   <div class="track"><div class="ticker-window"><div class="run" id="tickerRun"></div></div></div>
+</div>
+<div class="ticker wx" id="wxBar" role="region" aria-label="حالة الطقس البحري للسواحل الليبية">
+  <div class="lbl"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg><span>الطقس البحري</span></div>
+  <div class="track"><div class="ticker-window"><div class="run" id="wxRun">جاري تحديث بيانات الطقس البحري للسواحل الليبية...</div></div></div>
+</div>
 </div>
 
 
@@ -110,10 +116,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container">
     <div class="hero-grid">
       <div>
-        <h1 id="heroTitle">أخبار وزارة الثروة البحرية من مصدرها الرسمي</h1>
-        <p class="lead" id="heroLead">الموقع الإلكتروني الرسمي لمكتب الإعلام والتواصل بوزارة الثروة البحرية بحكومة الوحدة الوطنية، هو المنصة الرسمية للتعريف بالمكتب واختصاصاته ومهامه وأنشطته، وإبراز دوره في تنفيذ ومتابعة العمل الإعلامي بالوزارة، وفقاً للهيكل التنظيمي المعتمد. ويختص المكتب بالتغطية الإعلامية لأنشطة الوزارة وفعالياتها واجتماعاتها ولقاءاتها، وإعداد الأخبار والبيانات والإعلانات والتوضيحات والمواد الإعلامية ونشرها عبر القنوات الرسمية.</p>
-        <p class="lead">ويتولى المكتب تنظيم العمل الإعلامي بالوزارة والإشراف عليه، والتنسيق مع الإدارات والمكاتب والجهات التابعة لها في مجال التغطية الإعلامية، ومتابعة المحتوى المنشور عبر منصاتها الرقمية، والإشراف على إدارتها وتطوير حضورها الإعلامي، بما يسهم في توحيد الهوية البصرية والخطاب الإعلامي، وضمان اتساق المعلومات والرسائل الصادرة عن الوزارة، وتعزيز التواصل مع وسائل الإعلام.</p>
-        <p class="lead">ويهدف الموقع إلى توفير مصدر رسمي وموثوق للمعلومات والأخبار المتعلقة بالمكتب واختصاصاته وأعماله، ونشر مخرجاته الإعلامية والمواد التوثيقية، وإتاحة المعلومات والبيانات ذات الصلة بأنشطته، وتعزيز التواصل مع المواطنين والإعلاميين والعاملين والمهتمين بقطاع الثروة البحرية، وتيسير وصولهم إلى المعلومات الصادرة عن المكتب والوزارة.</p>
+        <h1 id="heroTitle">البوابة الإلكترونية لمكتب الإعلام والتواصل بوزارة الثروة البحرية</h1>
+        <p class="lead" id="heroLead">تُعد البوابة الإلكترونية لمكتب الإعلام والتواصل بوزارة الثروة البحرية بحكومة الوحدة الوطنية المنصة الرسمية للتعريف بالمكتب واختصاصاته ومهامه وأنشطته، والتعريف بدوره في تنظيم العمل الإعلامي بالوزارة والإشراف عليه، وفقاً للهيكل التنظيمي المعتمد.</p>
+        <p class="lead">ويتولى المكتب تغطية أنشطة الوزارة وفعالياتها واجتماعاتها ولقاءاتها، وإعداد الأخبار والبيانات والإعلانات والتوضيحات والمواد الإعلامية ونشرها عبر القنوات الرسمية، إلى جانب التنسيق الإعلامي مع الإدارات والمكاتب والجهات التابعة للوزارة، ومتابعة المحتوى المنشور عبر منصاتها الرقمية، والإشراف على إدارتها وتطوير حضورها الإعلامي، والعمل على توحيد الهوية البصرية والخطاب الإعلامي وضمان اتساق المعلومات والرسائل الصادرة عن الوزارة، وتعزيز التواصل مع وسائل الإعلام.</p>
+        <p class="lead">وتهدف البوابة إلى توفير مصدر رسمي وموثوق للأخبار والمعلومات المتعلقة بالمكتب وأعماله، وإتاحة مخرجاته الإعلامية والمواد التوثيقية والبيانات ذات الصلة، بما يسهّل الوصول إلى المعلومات الرسمية، ويعزز التواصل مع المواطنين والإعلاميين والعاملين والمهتمين بقطاع الثروة البحرية.</p>
         <div class="btns">
           <a href="#platforms" class="btn primary">تابع منصاتنا</a>
           <a href="#about" class="btn primary">تعرّف على المكتب</a>
@@ -160,6 +166,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="grid" id="grid"></div>
     <div class="loadmore"><button class="btn outline" id="more">عرض المزيد من الأخبار</button></div>
+  </div>
+</section>
+
+<!-- Marine weather -->
+<section id="weather" aria-labelledby="mwTitle">
+  <div class="container">
+    <div class="mw dbl">
+      <div class="mw-head">
+        <h2 id="mwTitle"><span class="mw-ic"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>حالة الطقس البحري</h2>
+        <label class="mw-sel"><span class="sr-only">اختر المدينة الساحلية</span><select id="mwCity"><option value="tripoli">طرابلس</option><option value="zuwara">زوارة</option><option value="zawiya">الزاوية</option><option value="misrata">مصراتة</option><option value="sirte">سرت</option><option value="benghazi">بنغازي</option><option value="derna">درنة</option><option value="tobruk">طبرق</option></select></label>
+      </div>
+      <div class="mw-grid" id="mwGrid" aria-live="polite" aria-busy="true">
+        <div class="mw-i"><span class="mw-k"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg> ارتفاع الموج</span><b class="mw-v" id="mwWave">--</b><span class="mw-s" id="mwWaveS">&nbsp;</span></div>
+        <div class="mw-i"><span class="mw-k"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg> سرعة الرياح</span><b class="mw-v" id="mwWind">--</b><span class="mw-s" id="mwWindS">&nbsp;</span></div>
+        <div class="mw-i"><span class="mw-k"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v6"/></svg> حرارة سطح البحر</span><b class="mw-v" id="mwTemp">--</b><span class="mw-s">&nbsp;</span></div>
+        <div class="mw-i"><span class="mw-k"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M12 4c3 2 5 5.5 5.5 9H12M12 6c-2.2 1.8-3.8 4.5-4.2 7H12M3 17h18l-2.5 3.5h-13z"/></svg> حالة الإبحار</span><b class="mw-v"><span class="mw-badge" id="mwBadge" data-s="load">جارٍ التحميل</span></b><span class="mw-s" id="mwUpd">&nbsp;</span></div>
+      </div>
+      <p class="mw-note">بيانات حالة الطقس البحري المتوقعة محدّثة تلقائياً للصيادين ومرتادي البحر</p>
+    </div>
   </div>
 </section>
 
@@ -215,7 +240,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button class="to-top" id="toTop" aria-label="أعلى الصفحة">↑</button>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="m-box" id="mBox"></div></div>
 
-<script src="site-data.js?v=202612040140"></script>
+<script src="site-data.js?v=202612091600"></script>
 <script defer src="share.js?v=3"></script>
 <script>
 const S=(p,w=26,f="none")=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="${f}" stroke="${f==='none'?'currentColor':'none'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -449,5 +474,6 @@ $("#nav").onclick=e=>{if(e.target.closest("a"))$("#nav").classList.remove("open"
 <script defer src="cookie-consent.js?v=2"></script>
 <script defer src="video-modal.js?v=18"></script>
 <script defer src="ticker.js?v=4"></script>
+<script defer src="weather.js?v=202612092350"></script>
 </body>
 </html>

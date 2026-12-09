@@ -45,7 +45,7 @@
 <meta name="twitter:description" content="دليل صفحات مكاتب الثروة البحرية ومرافئ الصيد البحري على فيسبوك">
 <meta name="twitter:image" content="https://mmr.id.ly/images/logo.png">
 <meta name="theme-color" content="#2f2f55">
-<link rel="stylesheet" href="site.css?v=202612080200">
+<link rel="stylesheet" href="site.css?v=202612092350">
 <script>(function(d){var h=d.documentElement,f=d.fonts;if(!f||!f.load)return;h.className+=" fp";var t=setTimeout(done,1200);function done(){clearTimeout(t);h.className=h.className.replace(/\s*\bfp\b/,"")}Promise.all(["400","500","600","700"].map(function(w){return f.load(w+" 1em 'Readex Pro'")}).concat(f.load("400 1em 'Ara Hamah AlFidaa'"))).then(done,done)})(document)</script>
 <style>
 .brand b,.brand small{font-family:'Ara Hamah AlFidaa','Readex Pro',sans-serif;font-weight:400;line-height:1.22}
@@ -53,7 +53,7 @@
 .brand small{display:block;font-size:clamp(.96rem,1.45vw,1.19rem);margin-top:3px}
 @media(max-width:480px){.brand{gap:9px}.brand small{max-width:18em}}
 </style>
-<link rel="stylesheet" href="ticker.css?v=202612050200">
+<link rel="stylesheet" href="ticker.css?v=202612092350">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=2">
@@ -90,9 +90,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="burger" id="burger" aria-label="القائمة">☰</button>
   </div>
 </header>
+<div class="tk-block">
 <div class="ticker" id="tickerWrap" hidden data-home="./">
-  <div class="lbl">أحدث الأخبار</div>
+  <div class="lbl"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg><span>أحدث الأخبار</span></div>
   <div class="track"><div class="ticker-window"><div class="run" id="tickerRun"></div></div></div>
+</div>
+<div class="ticker wx" id="wxBar" role="region" aria-label="حالة الطقس البحري للسواحل الليبية">
+  <div class="lbl"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 13c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg><span>الطقس البحري</span></div>
+  <div class="track"><div class="ticker-window"><div class="run" id="wxRun">جاري تحديث بيانات الطقس البحري للسواحل الليبية...</div></div></div>
+</div>
 </div>
 <main class="directory container">
   <div class="sec-head">
@@ -109,7 +115,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 <button class="to-top" id="toTop" aria-label="أعلى الصفحة">↑</button>
-<script src="site-data.js?v=202612040140"></script>
+<script src="site-data.js?v=202612091600"></script>
 <script>
 document.querySelector("#brandMin").textContent=SITE.ministrySub;
 const nav=document.querySelector("#nav");
@@ -174,4 +180,5 @@ toTop.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: 
 <script src="text-layout.js?v=202612070030"></script>
 <script defer src="cookie-consent.js?v=2"></script>
 <script src="ticker.js?v=4"></script>
+<script defer src="weather.js?v=202612092350"></script>
 </body></html>
