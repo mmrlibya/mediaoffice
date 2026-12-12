@@ -1,0 +1,86 @@
+/* ---------- Ticker (أعلى الصفحة) ---------- */
+.ticker{position:absolute;top:100px;left:0;right:0;z-index:49;height:var(--tk);width:min(1250px,92%);margin:0 auto;border:1px solid var(--line);border-radius:0;box-shadow:var(--btn-sh),0 6px 16px rgba(10,10,28,.32);background:transparent;display:flex;align-items:stretch;overflow:hidden}
+.ticker .lbl{background:linear-gradient(135deg,#d0a04e,#b88438);color:#26254b;font-weight:700;padding:0 24px;white-space:nowrap;flex:none;display:flex;align-items:center;font-size:.92rem}
+.ticker .track{
+  flex:1;overflow:hidden;display:flex;align-items:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 48%,transparent 51%),rgba(34,34,68,.58);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px rgba(255,255,255,.28),inset 0 -1px rgba(255,255,255,.08);
+}
+.ticker-window{
+  display:flex;align-items:center;width:100%;min-width:0;overflow:hidden;
+  --exit-fade:linear-gradient(to right,transparent,#000 min(64px,18%));
+  -webkit-mask-image:var(--exit-fade);mask-image:var(--exit-fade);
+}
+.ticker .run{display:inline-flex;gap:60px;white-space:nowrap;padding:0 30px;animation:tick 45s linear infinite;font-size:.9rem}
+.ticker:hover .run{animation-play-state:paused}
+.ticker .run a{color:var(--txt)}.ticker .run a:hover{color:var(--gold2)}
+.ticker .run a::before{content:"";display:inline-block;width:20px;height:20px;vertical-align:middle;margin-inline-end:10px;background:url(images/logo-mini.png) center/contain no-repeat}
+@keyframes tick{from{transform:translateX(50%)}to{transform:translateX(0)}}
+
+.ticker::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 12px rgba(20,20,52,.38);pointer-events:none;z-index:3}
+.ticker .lbl{position:relative;z-index:4;box-shadow:none}
+
+.ticker[hidden]{display:none}
+.ticker:focus-within .run{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ticker .run{animation:none}.ticker-window{overflow-x:auto}}
+.ticker[data-editor]{position:relative;top:auto;margin:24px auto 0;background:#303054;--tk:44px;--txt:#fff;--gold:#dab05f;--gold2:#e4bc75;--line:#585875}
+
+/* ticker-align: على الشاشات الواسعة يمتد الشريط من حافة الشعار (يمين) إلى حرف آخر عنصر في شريط التنقل (يسار) */
+@media (min-width:1280px){
+  .ticker:not([data-editor]){
+    width:calc(min(1440px,96%) - 6px);
+    margin-right:calc((100% - min(1440px,96%)) / 2);
+    margin-left:auto;
+  }
+}
+
+/* ticker: recessed (inset) strip with one even border; the "latest news" label stays raised */
+.ticker{box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.2)}
+.ticker .track{background:rgba(30,30,62,.6);box-shadow:inset 0 0 9px rgba(8,8,28,.28)}
+.ticker::after{box-shadow:none}
+.ticker .lbl{background:linear-gradient(135deg,#d0a04e,#b88438);box-shadow:0 0 8px rgba(8,8,28,.45)}
+
+/* ticker strip: dotted grain texture like the site background */
+.ticker .track{background:url('images/grain.png') repeat,var(--bg);background-color:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ticker strip: slightly darker */
+.ticker .track{background:url('images/grain.png') repeat,linear-gradient(rgba(8,8,30,.26),rgba(8,8,30,.26)),var(--bg);background-color:var(--bg)}
+
+/* ---------- كتلة الشريطين الموحدة (الأخبار + الطقس البحري) ---------- */
+.tk-block{position:absolute;top:103px;left:0;right:0;z-index:49;width:min(1250px,92%);margin:0 auto;height:calc(var(--tk) * 2 + 3px);border:1px solid rgba(201,160,79,.45);box-shadow:var(--shadow);overflow:hidden;box-sizing:border-box}
+@media (min-width:1280px){.tk-block{width:min(1440px,96%)}}
+.tk-block .ticker,.tk-block .ticker:not([data-editor]){position:relative;top:auto;left:auto;right:auto;width:100%;margin:0;border:0;box-shadow:none}
+.tk-block .ticker.wx{height:calc(var(--tk) + 1px);border-top:1px solid rgba(255,255,255,.14)}
+.tk-block .ticker[hidden]{display:flex;visibility:hidden}
+.tk-block .lbl{width:165px;padding:0 22px 0 12px;justify-content:flex-start;gap:8px;box-shadow:none}
+.tk-block .lbl svg{flex:none;width:18px;height:18px}
+.tk-block .track{margin-right:-16px}
+.tk-block .ticker:first-child .lbl{clip-path:polygon(16px 0,100% 0,100% 100%,0 100%)}
+.tk-block .ticker.wx .lbl{clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);background:linear-gradient(135deg,#0d7a99 0%,#095970 100%);color:#fff}
+.tk-block .ticker:first-child .lbl{background:linear-gradient(135deg,#d8ab54 0%,#b88935 100%);color:#1e1d3b}
+.ticker.wx .run{font-size:.9rem}
+.ticker.wx .run:not(.go){animation:none;transform:none;color:var(--muted);width:100%;justify-content:center;text-align:center;padding:0 24px 0 40px}
+.ticker.wx .wi{display:inline-flex;align-items:center;gap:10px;color:var(--txt)}
+.ticker.wx .wi b{color:var(--gold2);font-weight:700}
+.ticker.wx .wi i{font-style:normal;color:var(--gold);display:inline-flex;align-items:center;flex:none}
+.ticker.wx .wi i svg{display:block}
+.ticker.wx .wi em{font-style:normal;font-weight:600;font-size:.82rem;line-height:1.5;padding:0 12px;border:1px solid;border-radius:50px;color:#fff}
+.ticker.wx em[data-s=ok]{color:#8ff0b9;border-color:#2fbf7a;background:rgba(2,136,73,.25)}
+.ticker.wx em[data-s=warn]{color:#ffd08a;border-color:#f0a53a;background:rgba(214,128,20,.25)}
+.ticker.wx em[data-s=bad]{color:#ffb3b6;border-color:#ff8a8d;background:rgba(178,42,54,.32)}
+.ticker.wx em[data-s=na]{color:var(--muted);border-color:rgba(255,255,255,.3)}
+@media(prefers-reduced-motion:reduce){.ticker.wx .run.go{animation:none}}
+
+/* شريط أسعار الأسماك (ثابت HTML بلا JS) */
+.tk-block{height:calc(var(--tk) * 3 + 4px)}
+.tk-block .ticker.pr{border-top:1px solid rgba(255,255,255,.14)}
+.tk-block .ticker.wx.pr .lbl{background:linear-gradient(135deg,#1f8f58 0%,#136b42 100%);color:#fff}
+.ticker.pr .run{gap:34px}
+.ticker.pr .wi{gap:7px}
+.ticker.pr .wi::after{content:"";flex:none;width:22px;height:14px;margin-inline-start:27px;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40' fill='none' stroke='%23000' stroke-width='4' stroke-linejoin='round'%3E%3Cpath d='M4 20c8-12 20-16 32-12 6 2 10 6 14 12-4 6-8 10-14 12C24 36 12 32 4 20z'/%3E%3Cpath d='M50 20l10-9v18z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40' fill='none' stroke='%23000' stroke-width='4' stroke-linejoin='round'%3E%3Cpath d='M4 20c8-12 20-16 32-12 6 2 10 6 14 12-4 6-8 10-14 12C24 36 12 32 4 20z'/%3E%3Cpath d='M50 20l10-9v18z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ticker.pr a.wi{color:var(--txt)}
+.ticker.pr a.wi:hover{color:var(--gold2)}
+.ticker.pr a.wi::before{display:none}
+.ticker.pr .pr-h b{color:#8ff0b9}
+@media(prefers-reduced-motion:reduce){.ticker.pr .run.go{animation:none}}
