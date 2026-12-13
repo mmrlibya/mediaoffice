@@ -1,0 +1,57 @@
+/* صفحة القرارات والبيانات */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.toolbar[hidden]{display:none}
+.doc-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.doc-grid>.doc-card{flex:1 1 calc((100% - 44px)/3);max-width:calc((100% - 44px)/3)}
+.doc-grid>.vempty{flex:1 1 100%;max-width:100%}
+@media(max-width:999px){.doc-grid>.doc-card{flex-basis:calc((100% - 22px)/2);max-width:calc((100% - 22px)/2)}}
+@media(max-width:699px){.doc-grid>.doc-card{flex-basis:100%;max-width:100%}}
+.doc-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:24px 24px 22px;text-align:start}
+.doc-mark{position:absolute;z-index:-1;inset-inline-start:-14px;bottom:-18px;width:150px;height:150px;opacity:.07;transform:rotate(-12deg);color:#fff;transition:opacity .3s}
+.doc-mark svg{width:100%;height:100%}
+.doc-card:hover .doc-mark{opacity:.14}
+.doc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.doc-issuer{color:var(--gold2);font-size:.88rem;font-weight:600}
+.doc-card h3{font-size:1.08rem;line-height:1.75;margin:0;color:#fff;transition:color .2s}
+.doc-card:hover h3{color:var(--gold2)}
+.doc-card .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;opacity:.75}
+.doc-card p{margin:0;font-size:.95rem;color:#e6e4f5;line-height:1.9}
+.doc-actions{display:flex;gap:10px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.doc-actions .btn{flex:1;justify-content:center;white-space:nowrap}
+.doc-ico{width:64px;height:64px;margin:0 auto 14px;display:grid;place-items:center;color:var(--gold2);background:rgba(255,255,255,.08)}
+.doc-box{width:min(1000px,100%);height:calc(100vh - 40px);height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden;padding:0}
+.doc-head{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 20px;padding-inline-start:66px;border-bottom:1px solid var(--line)}
+.doc-head h3{margin:0;font-size:1.05rem;color:#fff;line-height:1.7;flex:1 1 240px}
+.doc-head-actions{display:flex;gap:10px;flex-wrap:wrap}
+.doc-head-actions .btn{padding:5px 14px;font-size:.85rem}
+.doc-view{flex:1;min-height:0;background:#fff}
+.doc-view iframe{display:block;width:100%;height:100%;border:0}
+
+.doc-thumb{position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;margin-bottom:4px;overflow:hidden;border:1px solid rgba(255,255,255,.25);background:#fff;cursor:pointer}
+.doc-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s}
+.doc-card:hover .doc-thumb img{transform:scale(1.04)}
+.doc-thumb-cta{position:absolute;inset-inline:0;bottom:0;padding:10px;text-align:center;font-weight:700;font-size:.9rem;color:#26254b;background:linear-gradient(180deg,#f0cf8a,#d3a24f);transform:translateY(100%);transition:transform .3s}
+.doc-card:hover .doc-thumb-cta,.doc-thumb:focus-visible .doc-thumb-cta{transform:none}
+.doc-pages{overflow-y:auto;-webkit-overflow-scrolling:touch;background:#2a2a52;padding:14px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.doc-page{margin:0;width:100%;max-width:860px}
+.doc-page img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.doc-page figcaption{text-align:center;color:#b8bde0;font-size:.8rem;margin-top:6px}
+@media(max-width:560px){.doc-head{padding:10px 14px;padding-inline-start:60px;gap:8px}.doc-head h3{font-size:.92rem;line-height:1.6}.doc-head-actions{flex-wrap:nowrap;width:100%}.doc-head-actions .btn{flex:1;text-align:center;padding:5px 8px;font-size:.78rem;white-space:nowrap}.doc-pages{padding:8px;gap:10px}}
+
+/* title block starts at the close button's margin (13px) and stays beside it, never below */
+.doc-head{padding:13px 20px 14px;padding-inline-start:70px;align-items:center}
+.doc-head h3{min-height:44px;display:grid;align-content:center;margin:0;min-width:0;max-width:100%;overflow:hidden}
+@media(max-width:560px){.doc-head{padding:13px 14px 12px;padding-inline-start:68px}}
+
+/* title text block = button height (44px): two lines fill it exactly, one line is centered on it */
+.doc-head h3{font-size:.98rem;line-height:22px;min-height:44px}
+.doc-head h3 .fitted-line{line-height:22px;height:22px}
+@media(max-width:560px){.doc-head h3{font-size:.86rem;line-height:22px}}
+.doc-head{padding-top:12px}
+@media(max-width:560px){.doc-head{padding-top:12px}}
+
+/* area under the decision pages: same dotted/ringed ground as the site background */
+.doc-pages,.doc-view.doc-pages{background:url('images/grain.png') repeat,var(--bg);background-color:var(--bg)}
+
+/* highlighted note under the page intro */
+.sec-head p:nth-of-type(2){color:var(--gold2);font-weight:700}
