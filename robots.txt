@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mmr.id.ly/sitemap.xml
