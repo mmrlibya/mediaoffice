@@ -1,0 +1,53 @@
+/* صفحة تواصل معنا */
+.contact{max-width:1100px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.c-card{padding:clamp(18px,3.5vw,32px);min-width:0;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035) 40%,rgba(255,255,255,.015) 72%,rgba(213,176,111,.05));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.c-card h2{color:var(--gold2);font-size:1.3rem;margin:0 0 18px;text-align:center}
+.c-list{margin:0;display:grid;gap:16px}
+.c-list>div{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.c-list>div:last-child{border-bottom:0;padding-bottom:0}
+.c-list dt{color:var(--muted);font-size:.92rem;margin-bottom:3px}
+.c-list dd{margin:0;color:#fff;font-weight:600;line-height:1.8;overflow-wrap:anywhere}
+.c-list a{color:#fff;border:0}
+.c-list a:hover,.c-list a:focus-visible{color:var(--gold2)}
+.c-phone{display:flex;flex-wrap:nowrap;align-items:baseline;gap:14px;white-space:nowrap}
+.c-wa{color:#fff;font-weight:600;font-size:.95rem;border:0}
+.c-wa:hover,.c-wa:focus-visible{color:var(--gold2)}
+.c-quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.c-quick .btn{flex:1 1 200px;justify-content:center;text-align:center;border-radius:0}
+.c-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.c-fields label{display:block;color:#f3f1fb;min-width:0}
+.c-fields label small{color:var(--muted)}
+.c-fields .wide{grid-column:1/-1}
+.req{color:var(--gold2)}
+.c-fields input,.c-fields select,.c-fields textarea{display:block;width:100%;min-width:0;margin-top:5px;padding:11px 12px;color:#fff;font:inherit;line-height:1.9;border:1px solid rgba(255,255,255,.28);border-radius:0;background-color:rgba(10,10,32,.28);color-scheme:dark;caret-color:var(--gold2)}
+.c-fields input,.c-fields select{min-height:52px}
+.c-fields textarea{resize:vertical;min-height:140px}
+.c-fields input::placeholder{color:#a9a7c9;opacity:1;font-size:.82rem}
+.c-fields select{-webkit-appearance:none;appearance:none;padding-left:40px;background-repeat:no-repeat;background-position:left 16px center;background-size:12px 8px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d6a85a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.c-fields select option{background:#2a2a52;color:#fff}
+.c-fields input:focus-visible,.c-fields select:focus-visible,.c-fields textarea:focus-visible,.contact .btn:focus-visible,.contact a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.c-fields [aria-invalid=true]{border-color:#ff8a8d}
+.c-actions{margin-top:20px;display:flex;justify-content:center}
+.c-actions .btn{min-width:190px;justify-content:center;border-radius:0;cursor:pointer}
+.c-actions .btn[disabled]{opacity:.75;cursor:wait;transform:none}
+.c-status{margin:18px 0 0;padding:13px 16px;border:1px solid;line-height:1.9;font-weight:600}
+.c-status[hidden]{display:none}
+.c-status.ok{color:#d9ffea;background:rgba(2,136,73,.22);border-color:#2fbf7a}
+.c-status.err{color:#fff;background:rgba(178,42,54,.28);border-color:#ff8a8d}
+.contact ::selection{background:rgba(213,176,111,.45);color:#fff}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.c-fields{grid-template-columns:1fr}}
+
+/* الخريطة */
+.contact-grid>.c-card:first-child{display:flex;flex-direction:column}
+.c-map{margin-top:22px}
+.c-map-box{height:220px;overflow:hidden;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(10,10,32,.35)}
+.c-map-box iframe{display:block;width:100%;height:220px;border:0}
+.c-map-link{display:flex;width:fit-content;align-items:center;margin:10px auto 0;color:var(--gold2);font-weight:500;border:0}
+.c-map-link svg{flex:none;margin-inline-start:.55em;vertical-align:-3px}
+.c-map-link:hover,.c-map-link:focus-visible{color:#fff}
+.c-quick{margin-top:auto;padding-top:24px}
+
+.c-list dt{display:flex;align-items:center;gap:8px}
+.c-list dt svg{flex:none;color:var(--gold2)}
