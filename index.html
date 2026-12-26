@@ -31,18 +31,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مكتب الإعلام والتواصل | وزارة الثروة البحرية</title>
-<meta name="description" content="البوابة الإلكترونية الرسمية لمكتب الإعلام والتواصل بوزارة الثروة البحرية بحكومة الوحدة الوطنية؛ تضم أرشيف الأخبار، دليل الصفحات المعتمدة، ونموذج طلب التغطية الإعلامية.">
+<meta name="description" content="البوابة الرسمية لمكتب الإعلام والتواصل بوزارة الثروة البحرية؛ تضم أرشيف الأخبار، دليل الصفحات المعتمدة، ونموذج طلب التغطية الإعلامية.">
 <link rel="canonical" href="https://mmr.id.ly/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:site_name" content="مكتب الإعلام والتواصل | وزارة الثروة البحرية">
 <meta property="og:title" content="مكتب الإعلام والتواصل | وزارة الثروة البحرية">
-<meta property="og:description" content="البوابة الإلكترونية الرسمية لمكتب الإعلام والتواصل بوزارة الثروة البحرية بحكومة الوحدة الوطنية؛ تضم أرشيف الأخبار، دليل الصفحات المعتمدة، ونموذج طلب التغطية الإعلامية.">
+<meta property="og:description" content="البوابة الرسمية لمكتب الإعلام والتواصل بوزارة الثروة البحرية؛ تضم أرشيف الأخبار، دليل الصفحات المعتمدة، ونموذج طلب التغطية الإعلامية.">
 <meta property="og:url" content="https://mmr.id.ly/">
 <meta property="og:image" content="https://mmr.id.ly/images/logo.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="مكتب الإعلام والتواصل | وزارة الثروة البحرية">
-<meta name="twitter:description" content="البوابة الإلكترونية الرسمية لمكتب الإعلام والتواصل بوزارة الثروة البحرية بحكومة الوحدة الوطنية؛ تضم أرشيف الأخبار، دليل الصفحات المعتمدة، ونموذج طلب التغطية الإعلامية.">
+<meta name="twitter:description" content="البوابة الرسمية لمكتب الإعلام والتواصل بوزارة الثروة البحرية؛ تضم أرشيف الأخبار، دليل الصفحات المعتمدة، ونموذج طلب التغطية الإعلامية.">
 <meta name="twitter:image" content="https://mmr.id.ly/images/logo.png">
 <meta name="theme-color" content="#2f2f55">
 <link rel="stylesheet" href="site.css?v=202612211600">
@@ -325,7 +325,7 @@ $("#officeEn").textContent=SITE.officeEn||"";
 /* platforms */
 $("#plats").innerHTML=(SITE.platforms||[]).map(p=>`
   <a class="plat dbl rv" href="${esc(p.url||'#')}" ${p.url?'target="_blank" rel="noopener"':''}>
-    <span class="plat-mark" aria-hidden="true">${p.icon==="facebook"?'<img src="images/facebook-mark.svg" alt="">':(ICONS[p.icon]||ICONS.net)}</span>
+    <span class="plat-mark" aria-hidden="true">${p.icon==="facebook"?'<img src="images/facebook-mark.svg" alt="شعار فيسبوك">':(ICONS[p.icon]||ICONS.net)}</span>
     <div class="chip-ic">${ICONS[p.icon]||ICONS.net}</div>
     <h3>${esc(p.name)}</h3><p>${esc(p.handle||"")}</p>
     <span class="go">${esc(p.cta||"تابعنا")} <span>←</span></span>
@@ -398,7 +398,7 @@ const fbFrame=(u,auto,vert)=>`<div class="fbv${vert?' vert':''}"><iframe src="${
   if(!vids.length){$("#vgrid").innerHTML='<div class="vempty dbl"><div class="vplay" style="position:static;transform:none;margin:0 auto 14px">'+PLAY+'</div><h3>الفيديوهات قريباً</h3><p>سيتم نشر إنتاجات مكتب الإعلام والتواصل المرئية هنا.</p></div>';return;}
   /* المشغّل يُحمَّل مباشرة بصورة الفيديو الخاصة به، ويبدأ التشغيل فور الضغط على زره */
   $("#vgrid").innerHTML=vids.map(v=>`<article class="vcard dbl" data-url="${esc(v.url)}" data-title="${esc(v.title||'فيديو')}" data-date-text="${v.date?fmt(v.date):''}" data-vertical="${v.vertical?1:0}">
-    <div class="vmedia${v.vertical?' vert':''}">${v.image?`<img class="vimg" src="${esc(v.image)}" alt="" loading="lazy" decoding="async">`:`<img class="vimg" src="images/logo.webp" alt="" loading="lazy">`}<span class="vbrand" aria-hidden="true"><img src="images/logo.webp" alt="" width="659" height="659"><span><b>مكتب الإعلام والتواصل</b><small>وزارة الثروة البحرية بحكومة الوحدة الوطنية</small></span></span><span class="vplay" role="button" tabindex="0" aria-label="تشغيل: ${esc(v.title||'فيديو')}">${PLAY}</span><span class="vcover"></span></div>
+    <div class="vmedia${v.vertical?' vert':''}">${v.image?`<img class="vimg" src="${esc(v.image)}" alt="${esc(v.title||'فيديو')}" loading="lazy" decoding="async">`:`<img class="vimg" src="images/logo.webp" alt="${esc(v.title||'فيديو')}" loading="lazy">`}<span class="vbrand" aria-hidden="true"><img src="images/logo.webp" alt="شعار مكتب الإعلام والتواصل" width="659" height="659"><span><b>مكتب الإعلام والتواصل</b><small>وزارة الثروة البحرية بحكومة الوحدة الوطنية</small></span></span><span class="vplay" role="button" tabindex="0" aria-label="تشغيل: ${esc(v.title||'فيديو')}">${PLAY}</span><span class="vcover"></span></div>
     <div class="vbody"><h3>${esc(v.title||"فيديو")}</h3><div class="meta">${v.date?'<span class="calendar-icon" aria-hidden="true">'+ICONS.calendar+'</span> '+fmt(v.date):""}</div>
     <a class="vlink" href="${esc(v.url)}" target="_blank" rel="noopener">فتح على فيسبوك ↗</a></div></article>`).join("");
   if(window.kashida)window.kashida($("#vgrid"));
@@ -430,9 +430,9 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-print]")&&curNews){
     const n=curNews,a=document.createElement("div");a.id="printArea";
     a.innerHTML=`<table class="pa-t"><thead><tr><td><div class="pa-sp"></div></td></tr></thead><tbody><tr><td>
-      <div class="pa-head"><img src="images/logo.webp" alt="" width="659" height="659"><div class="pa-brand"><b>مكتب الإعلام والتواصل</b><small>وزارة الثروة البحرية بحكومة الوحدة الوطنية</small></div></div>
+      <div class="pa-head"><img src="images/logo.webp" alt="شعار مكتب الإعلام والتواصل" width="659" height="659"><div class="pa-brand"><b>مكتب الإعلام والتواصل</b><small>وزارة الثروة البحرية بحكومة الوحدة الوطنية</small></div></div>
       <div class="pa-in"><div class="pa-cat">${esc(n.category)}</div><h1>${esc(n.title)}</h1><div class="pa-date">${fmt(n.date)}</div>
-      ${n.image?`<img class="pa-img" src="${esc(n.image)}" alt="">`:""}<div class="pa-body">${curParas}</div>
+      ${n.image?`<img class="pa-img" src="${esc(n.image)}" alt="${esc(n.title)}">`:""}<div class="pa-body">${curParas}</div>
       <div class="pa-foot">رابط الخبر: <bdi dir="ltr">https://mmr.id.ly/n/${esc(n.id)}.html</bdi></div></div>
     </td></tr></tbody><tfoot><tr><td><div class="pa-sp"></div></td></tr></tfoot></table>`;
     try{const c=document.createElement("canvas").getContext("2d"),f=(w)=>`${w} 100px "Readex Pro",Tahoma,sans-serif`;
